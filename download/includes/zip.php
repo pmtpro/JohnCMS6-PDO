@@ -51,6 +51,8 @@ $zip = new PclZip("$adrfile[adres]/$adrfile[name]");
 if (($list = $zip->listContent()) == 0) {
     die("Ошибка: " . $zip->errorInfo(true));
 }
+$sizelist = '';
+$savelist = '';
 for ($i = 0; $i < sizeof($list); $i++) {
     for (reset($list[$i]); $key = key($list[$i]); next($list[$i])) {
         $listcontent = "[$i]--$key:" . $list[$i][$key] . "";
@@ -73,7 +75,7 @@ $preview = "$savelist";
 $preview = explode("|", $preview);
 
 $count = count($preview) - 1;
-echo "<b>$arch</b><br/>Всего файлов: $count<br/>Вес распакованного архива: $obkb кб<br/>Вы можете скачать отдельные файлы из этого архива<hr/>";
+echo '<b>' . htmlspecialchars($adrfile['name']) . "</b><br/>Всего файлов: $count<br/>Вес распакованного архива: $obkb кб<br/>Вы можете скачать отдельные файлы из этого архива<hr/>";
 
 if (empty ($_GET['page'])) {
     $page = 1;
@@ -110,7 +112,7 @@ for ($i = $start; $i < $end; $i++) {
 }
 if ($count > $kmess) {
     echo "<hr/>";
-    echo functions::display_pagination('index.php?act=zip&amp;file=' . $file . '&amp;', $start, $total, $kmess);
+    echo functions::display_pagination('index.php?act=zip&amp;file=' . $file . '&amp;', $start, $count, $kmess);
     echo "<form action='index.php'>Перейти к странице:<br/><input type='hidden' name='act' value='zip'/><input type='hidden' name='file' value='" . $file .
         "'/><input type='text' name='page' title='Введите номер страницы'/><br/><input type='submit' title='Нажмите для перехода' value='Go!'/></form>";
 }

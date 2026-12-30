@@ -22,7 +22,7 @@ if (!$file) {
     require_once ('../incfiles/end.php');
     exit;
 }
-if (empty($_GET['f'])) {
+if (!isset($_GET['f']) || $_GET['f'] === '') {
     require_once ('../incfiles/head.php');
     echo "Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>";
     require_once ('../incfiles/end.php');
@@ -49,16 +49,18 @@ $zip = new PclZip($adrfile['adres'] . '/' . $adrfile['name']);
 if (($list = $zip->listContent()) == 0) {
     die("Ошибка: " . $zip->errorInfo(true));
 }
+$sizelist = '';
+$savelist = '';
 for ($i = 0; $i < sizeof($list); $i++) {
     for (reset($list[$i]); $key = key($list[$i]); next($list[$i])) {
         $listcontent = "[$i]--$key:" . $list[$i][$key] . "";
         $zfilesize = strstr($listcontent, "--size");
-        $zfilesize = ereg_replace("--size:", "", $zfilesize);
-        $zfilesize = @ ereg_replace("$zfilesize", "$zfilesize|", $zfilesize);
+        $zfilesize = str_replace('--size:', '', $zfilesize);
+        $zfilesize = str_replace($zfilesize, $zfilesize . '|', $zfilesize);
         $sizelist .= "$zfilesize";
         $zfile = strstr($listcontent, "--filename");
-        $zfile = ereg_replace("--filename:", "", $zfile);
-        $zfile = @ ereg_replace("$zfile", "$zfile|", $zfile);
+        $zfile = str_replace('--filename:', '', $zfile);
+        $zfile = str_replace($zfile, $zfile . '|', $zfile);
         $savelist .= "$zfile";
     }
 }
@@ -71,13 +73,12 @@ $sizefiles = explode("|", $sizelist);
 $selectfile = explode("|", $savelist);
 $f = $_GET['f'];
 $path = $selectfile[$f];
-$fname = ereg_replace(".*[\\/]", "", $path);
-$zdir = ereg_replace("[\\/]?[^\\/]*$", "", $path);
+$fname = preg_replace('/.*[\\/]/', '', $path);
+$zdir = preg_replace('/[\\/]?[^\\/]*$/', '', $path);
 $tfl = strtolower(functions::format($fname));
 $df = array("asp", "aspx", "shtml", "htd", "php", "php3", "php4", "php5", "phtml", "htt", "cfm", "tpl", "dtd", "hta", "pl", "js", "jsp");
 if (!in_array($tfl, $df)) {
     $content = $zip->extract(PCLZIP_OPT_BY_NAME, $path, PCLZIP_OPT_EXTRACT_AS_STRING);
-    $content1 = $zip->extract(PCLZIP_OPT_BY_NAME, $open, PCLZIP_OPT_EXTRACT_IN_OUTPUT);
     $content = $content[0]['content'];
     $FileName = "$filesroot/arctemp/$fname";
     $fid = @ fopen($FileName, "wb");
