@@ -23,8 +23,9 @@ class install
     static function check_php_errors()
     {
         $error = array();
-        if (version_compare(phpversion(), '5.5.0', '<')) $error[] = 'PHP ' . phpversion();
+        if (version_compare(phpversion(), '5.6.0', '<')) $error[] = 'PHP ' . phpversion();
         if (!class_exists('PDO')) $error[] = 'PDO';
+        if (!extension_loaded('pdo_mysql')) $error[] = 'pdo_mysql';
         if (!extension_loaded('gd')) $error[] = 'gd';
         if (!extension_loaded('zlib')) $error[] = 'zlib';
         if (!extension_loaded('mbstring')) $error[] = 'mbstring';
@@ -318,7 +319,7 @@ switch ($act) {
                         array (
                             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                            PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,
+                            PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => true,
                         )
                     );
                 } catch (PDOException $e) {
