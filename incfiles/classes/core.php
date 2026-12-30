@@ -62,9 +62,6 @@ class core
         }
 
         $this->ip_flood(); // Проверка адреса IP на флуд
-        if (get_magic_quotes_gpc()) {
-            $this->del_slashes(); // Удаляем слэши
-        }
         $this->db_connect(); // Соединяемся с базой данных
         $this->ip_ban(); // Проверяем адрес IP на бан
         $this->session_start(); // Стартуем сессию
@@ -156,7 +153,7 @@ class core
                 array (
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,
+                    PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => true,
                 )
             );
         } catch (PDOException $e) {
@@ -235,35 +232,6 @@ class core
         }
 
         return false;
-    }
-
-    /*
-    -----------------------------------------------------------------
-    Удаляем слэши из глобальных переменных
-    -----------------------------------------------------------------
-    */
-    private function del_slashes()
-    {
-        $in = array(
-            &$_GET,
-            &$_POST,
-            &$_COOKIE
-        );
-        while ((list($k, $v) = each($in)) !== false) {
-            foreach ($v as $key => $val) {
-                if (!is_array($val)) {
-                    $in[$k][$key] = stripslashes($val);
-                    continue;
-                }
-                $in[] = &$in[$k][$key];
-            }
-        }
-        unset($in);
-        if (!empty($_FILES)) {
-            foreach ($_FILES as $k => $v) {
-                $_FILES[$k]['name'] = stripslashes((string)$v['name']);
-            }
-        }
     }
 
     /*

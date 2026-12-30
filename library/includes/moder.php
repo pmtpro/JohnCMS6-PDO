@@ -91,17 +91,17 @@ if (isset($_POST['submit'])) {
             $sql = '';
             $ph = [
                 $_POST['name'],
-                trim(mb_substr($_POST['announce']), 0, 500)
+                trim(mb_substr($_POST['announce'], 0, 500))
             ];
             if ($_POST['text'] != 'do_not_change') {
-                $sql .= ', `text` = ? '
-                $ph[] = $_POST['text']
+                $sql .= ', `text` = ? ';
+                $ph[] = $_POST['text'];
             }
             $stmt = $db->prepare('UPDATE `library_texts` SET
                 `name` = ?,
                 `announce` = ?' . $sql .
                 (isset($_POST['move']) ? ', `cat_id`="' . intval($_POST['move']) . '"' : '') .
-                ($adm ? ', `count_views`="' . intval($_POST['count_views']) . '", `premod`="' . intval($_POST['premod']) . '", `comments`="' . (isset($_POST['comments']) ? intval($_POST['comments']) : 0) : '') . '" WHERE `id`="' . $id . ' LIMIT 1');
+                ($adm ? ', `count_views`="' . intval($_POST['count_views']) . '", `premod`="' . intval($_POST['premod']) . '", `comments`="' . (isset($_POST['comments']) ? intval($_POST['comments']) : 0) . '"' : '') . ' WHERE `id`=' . $id . ' LIMIT 1');
             $stmt->execute($ph);
             break;
     }

@@ -23,24 +23,12 @@ class install
     static function check_php_errors()
     {
         $error = array();
-        if (version_compare(phpversion(), '5.5.0', '<')) $error[] = 'PHP ' . phpversion();
+        if (version_compare(phpversion(), '5.6.0', '<')) $error[] = 'PHP ' . phpversion();
         if (!class_exists('PDO')) $error[] = 'PDO';
+        if (!extension_loaded('pdo_mysql')) $error[] = 'pdo_mysql';
         if (!extension_loaded('gd')) $error[] = 'gd';
         if (!extension_loaded('zlib')) $error[] = 'zlib';
         if (!extension_loaded('mbstring')) $error[] = 'mbstring';
-
-        return !empty($error) ? $error : false;
-    }
-
-    /**
-     * Некритические предупреждения настройки PHP
-     *
-     * @return array|bool
-     */
-    static function check_php_warnings()
-    {
-        $error = array();
-        if (ini_get('register_globals')) $error[] = 'register_globals';
 
         return !empty($error) ? $error : false;
     }
@@ -318,7 +306,7 @@ switch ($act) {
                         array (
                             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                            PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,
+                            PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => true,
                         )
                     );
                 } catch (PDOException $e) {
@@ -506,13 +494,6 @@ switch ($act) {
             echo '</ul>';
         }
 
-        // Проверка предупреждений PHP
-        if (($php_warnings = install::check_php_warnings()) !== false) {
-            echo '<h3>' . $lng['php_warnings'] . '</h3><ul>';
-            foreach ($php_warnings as $val) echo '<li>' . $val . '</li>';
-            echo '</ul>';
-        }
-
         // Проверка прав доступа к папкам
         if (($folders = install::check_folders_rights()) !== false) {
             echo '<h3>' . $lng['access_rights'] . ' 777</h3><ul>';
@@ -527,7 +508,7 @@ switch ($act) {
             echo '</ul>';
         }
 
-        if (!$php_errors && !$php_warnings && !$folders && !$files) {
+        if (!$php_errors && !$folders && !$files) {
             echo '<div class="pgl">' . $lng['configuration_successful'] . '</div>';
         }
 
@@ -536,10 +517,6 @@ switch ($act) {
         if ($php_errors || $folders || $files) {
             echo '<h3 class="red">' . $lng['critical_errors'] . '</h3>' .
                 '<h3><a href="index.php">' . $lng['check_again'] . '</a></h3>';
-        } elseif ($php_warnings) {
-            echo '<h3 class="red">' . $lng['are_warnings'] . '</h3>' .
-                '<h3><a href="index.php">' . $lng['check_again'] . '</a></h3>' .
-                '<a href="index.php?act=set">' . $lng['ignore_warnings'] . '</a>';
         } else {
             echo '<form action="index.php?act=set" method="post"><p><input type="submit" value="' . $lng['install'] . '"/></p></form>';
         }

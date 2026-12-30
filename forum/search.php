@@ -82,7 +82,7 @@ switch ($act) {
             */
             $array = explode(' ', $search);
             $count = count($array);
-            $query = $db->quote($search);
+            $query = $search;
             $stmt = $db->prepare("
                 SELECT COUNT(*) FROM `forum`
                 WHERE MATCH (`text`) AGAINST (? IN BOOLEAN MODE)
@@ -91,7 +91,7 @@ switch ($act) {
             $stmt->execute([
                 $query
             ]);
-            $total = $stmt->fetchColumn()
+            $total = $stmt->fetchColumn();
             echo '<div class="phdr">' . $lng['search_results'] . '</div>';
             if ($total > $kmess) {
                 echo '<div class="topmenu">' . functions::display_pagination('search.php?' . ($search_t ? 't=1&amp;' : '') . 'search=' . urlencode($search) . '&amp;', $start, $total, $kmess) . '</div>';
