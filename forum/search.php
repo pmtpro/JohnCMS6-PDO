@@ -91,7 +91,7 @@ switch ($act) {
             $stmt->execute([
                 $query
             ]);
-            $total = $stmt->fetchColumn()
+            $total = $stmt->fetchColumn();
             echo '<div class="phdr">' . $lng['search_results'] . '</div>';
             if ($total > $kmess) {
                 echo '<div class="topmenu">' . functions::display_pagination('search.php?' . ($search_t ? 't=1&amp;' : '') . 'search=' . urlencode($search) . '&amp;', $start, $total, $kmess) . '</div>';

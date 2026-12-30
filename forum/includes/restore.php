@@ -18,7 +18,7 @@ if (($rights != 3 && $rights < 6) || !$id) {
     header('Location: ' . $homeurl . '/?err'); exit;
 }
 $stmt = $db->query("SELECT * FROM `forum` WHERE `id` = '$id' AND `type` = 't' LIMIT 1");
-if ($stmt->rowCount() {
+if ($stmt->rowCount()) {
     $res = $stmt->fetch();
     $db->exec("UPDATE `forum` SET `close` = '0', `close_who` = '$login' WHERE `id` = '$id'");
     header('Location: index.php?id=' . $id); exit;

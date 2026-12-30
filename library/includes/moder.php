@@ -94,8 +94,8 @@ if (isset($_POST['submit'])) {
                 trim(mb_substr($_POST['announce']), 0, 500)
             ];
             if ($_POST['text'] != 'do_not_change') {
-                $sql .= ', `text` = ? '
-                $ph[] = $_POST['text']
+                $sql .= ', `text` = ? ';
+                $ph[] = $_POST['text'];
             }
             $stmt = $db->prepare('UPDATE `library_texts` SET
                 `name` = ?,
