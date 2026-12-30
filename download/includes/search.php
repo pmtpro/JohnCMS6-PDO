@@ -39,7 +39,7 @@ if ($srh && !$error) {
     ]);
     $total = $stmt->fetchColumn();
     if ($total) {
-        $stmt = $db->prepare('SELECT * FROM `download` WHERE `type`="file" AND `name` LIKE ? OR `text` LIKE ? LIMIT ' . $start ', ' . $kmess);
+        $stmt = $db->prepare('SELECT * FROM `download` WHERE `type`="file" AND `name` LIKE ? OR `text` LIKE ? LIMIT ' . $start . ', ' . $kmess);
         $stmt->execute([
             $search_db,
             $search_db

@@ -30,7 +30,7 @@ if (empty($_GET['f'])) {
 }
 $error = false;
 $stmt = $db->query("select * from `download` where `type` = 'file' and `id` = '" . $file . "' LIMIT 1");
-if ($stmt->rowCount();
+if ($stmt->rowCount()) {
     $adrfile = $stmt->fetch();
     if (!is_file($adrfile['adres'] . '/' . $adrfile['name'])) {
         $error = true;

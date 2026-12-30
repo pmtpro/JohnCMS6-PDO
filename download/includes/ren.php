@@ -49,5 +49,5 @@ if (($rights == 4 || $rights >= 6) && $cat) {
         echo 'ERROR<br/><a href="?">Back</a><br/>';
     }
 } else {
-    echo "<p><a href='index.php'>" . $lng['back'] . "</a></p>"
+    echo "<p><a href='index.php'>" . $lng['back'] . "</a></p>";
 }

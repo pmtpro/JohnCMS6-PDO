@@ -56,7 +56,7 @@ if ($search && !$error) {
     $query = $db->quote($search);
     $stmt = $db->prepare("
         SELECT COUNT(*) FROM `library_texts`
-        WHERE MATCH (`" . ($search_t ? 'name' : 'text') . "`) AGAINST (? IN BOOLEAN MODE)"), 0);
+        WHERE MATCH (`" . ($search_t ? 'name' : 'text') . "`) AGAINST (? IN BOOLEAN MODE)");
     $stmt->execute([
         $query
     ]);
