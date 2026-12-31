@@ -26,7 +26,7 @@ class install
     static function check_php_errors()
     {
         $error = array();
-        if (PHP_MAJOR_VERSION != 7 || PHP_MINOR_VERSION != 3) $error[] = 'PHP ' . phpversion();
+        if (PHP_MAJOR_VERSION != 7 || PHP_MINOR_VERSION != 4) $error[] = 'PHP ' . phpversion();
         if (!class_exists('PDO')) $error[] = 'PDO';
         if (!extension_loaded('pdo_mysql')) $error[] = 'pdo_mysql';
         if (!extension_loaded('gd')) $error[] = 'gd';
