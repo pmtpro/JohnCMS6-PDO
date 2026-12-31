@@ -103,7 +103,7 @@ if ($totalnew != 0) {
 
                 case "png":
                     $imagnam = "temp/$namefile.temp.png";
-                    imagePng($im1, $imagnam, 5);
+                    imagePng($im1, $imagnam, 0);
                     echo "<img src='" . $imagnam . "' alt=''/><br/>";
 
                     break;
