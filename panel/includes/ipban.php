@@ -25,7 +25,7 @@ switch ($mod) {
         */
         echo '<div class="phdr"><a href="index.php?act=ipban"><b>' . $lng['ip_ban'] . '</b></a> | ' . $lng['ban_do'] . '</div>';
         if (isset($_POST['submit'])) {
-            $error = '';
+            $error = array();
             $get_ip = isset($_POST['ip']) ? trim($_POST['ip']) : '';
             $ban_term = isset($_POST['term']) ? intval($_POST['term']) : 1;
             $ban_url = isset($_POST['url']) ? trim($_POST['url']) : '';
