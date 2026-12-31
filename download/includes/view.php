@@ -222,7 +222,7 @@ if ((!in_array($prg, $graf)) && ($prg != "mp3")) {
         switch ($format) {
             case "gif":
                 $imagnam = "$path/$namefile.temp.gif";
-                ImageGif($im1, $imagnam, $quality);
+                ImageGif($im1, $imagnam);
                 echo "<p><img src='" . $imagnam . "' alt=''/></p>";
                 break;
 
@@ -241,7 +241,7 @@ if ((!in_array($prg, $graf)) && ($prg != "mp3")) {
 
             case "png":
                 $imagnam = "$path/$namefile.temp.png";
-                imagePng($im1, $imagnam, $quality);
+                imagePng($im1, $imagnam, 0);
                 echo "<p><img src='" . $imagnam . "' alt=''/></p>";
                 break;
         }
