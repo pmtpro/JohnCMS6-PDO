@@ -25,9 +25,9 @@ JohnCMS Content Management System is for the construction of the sites that will
 - and many other things...
 
 ## System Requirements
-- Apache 2.4.41
-- PHP 8.0.x only
-- MySQL 8.0.x or MariaDB 10.3.x
+- Apache 2.4.52
+- PHP 8.1.x only
+- MySQL 8.0.x or MariaDB 10.6.x
 - .htaccess support
 
 ## Installation
@@ -61,9 +61,9 @@ JohnCMS Content Management System is for the construction of the sites that will
 - и многое другое...
 
 ## Системные требования
-- Apache 2.4.41
-- Только PHP 8.0.x
-- MySQL 8.0.x или MariaDB 10.3.x
+- Apache 2.4.52
+- Только PHP 8.1.x
+- MySQL 8.0.x или MariaDB 10.6.x
 - Поддержка .htaccess
 
 ## Установка
