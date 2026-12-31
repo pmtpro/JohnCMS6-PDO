@@ -365,9 +365,9 @@ switch ($mod) {
                 }
                 // Если был договор, то выводим описание
                 if ($agreement) {
-                    echo '<br /><span class="gray">' . $lng['agreement'] . ':</span>&nbsp;' . implode($agreement, ', ');
+                    echo '<br /><span class="gray">' . $lng['agreement'] . ':</span>&nbsp;' . implode(', ', $agreement);
                     if ($remains)
-                        echo '<br /><span class="gray">' . $lng['remains'] . ':</span> ' . implode($remains, ', ');
+                        echo '<br /><span class="gray">' . $lng['remains'] . ':</span> ' . implode(', ', $remains);
                 }
                 echo ($res['show'] ? '<br /><span class="red"><b>' . $lng['link_direct'] . '</b></span>' : '') . '</p></div></div>';
                 ++$i;

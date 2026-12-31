@@ -160,7 +160,6 @@ class MP3_Id
         if ($this->debug)
             print ($this->debugbeg . "_read_v1()<HR>\n");
 
-        $mqr = get_magic_quotes_runtime();
         //set_magic_quotes_runtime(0);
 
         if (!($f = @fopen($this->file, 'rb')))
@@ -369,7 +368,6 @@ class MP3_Id
 
         $file = $this->file;
 
-        $mqr = get_magic_quotes_runtime();
         //set_magic_quotes_runtime(0);
 
         if (!($f = fopen($file, 'rb')))
@@ -401,7 +399,7 @@ class MP3_Id
             $r = fread($f, 4);
             if (strlen($r) < 4)
                 return false; // Incomplete mpeg frame
-            $bits = sprintf("%'08b%'08b%'08b%'08b", ord($r{0}), ord($r{1}), ord($r{2}), ord($r{3}));
+            $bits = sprintf("%'08b%'08b%'08b%'08b", ord($r[0]), ord($r[1]), ord($r[2]), ord($r[3]));
         } while (substr($bits, 8, 3) != '111' || substr($bits, 11, 2) == '01'
             || substr($bits, 13, 2) == '00' || substr($bits, 16, 4) == '1111'
             || substr($bits, 20, 2) == '11');
@@ -455,7 +453,7 @@ class MP3_Id
                 $r = fread($f, 4);
                 if (strlen($r) < 4)
                     return false; // Incomplete Xing header
-                $vbrbits = sprintf("%'08b", ord($r{3}));
+                $vbrbits = sprintf("%'08b", ord($r[3]));
 
                 if ($this->debug)
                     print ('XING Header Bits: ' . $vbrbits . "\n");

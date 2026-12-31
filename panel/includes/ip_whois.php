@@ -39,7 +39,7 @@ function whoisQuery($whoisserver, $domain)
         $rows = explode("\n", $out);
         foreach ($rows as $row) {
             $row = trim($row);
-            if (($row != '') && ($row{0} != '#') && ($row{0} != '%')) {
+            if (($row != '') && ($row[0] != '#') && ($row[0] != '%')) {
                 $res .= $row . "\n";
             }
         }

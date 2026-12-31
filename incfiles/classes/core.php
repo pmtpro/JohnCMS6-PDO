@@ -62,9 +62,6 @@ class core
         }
 
         $this->ip_flood(); // Проверка адреса IP на флуд
-        if (get_magic_quotes_gpc()) {
-            $this->del_slashes(); // Удаляем слэши
-        }
         $this->db_connect(); // Соединяемся с базой данных
         $this->ip_ban(); // Проверяем адрес IP на бан
         $this->session_start(); // Стартуем сессию
