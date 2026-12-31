@@ -30,8 +30,8 @@ switch ($mod) {
                         $ban_left = $res['ban_time'] - time();
                         if ($ban_left < 2592000) {
                             $amnesty_msg = isset($lng_ban['amnesty']) ? $lng_ban['amnesty'] : 'Amnesty';
-                            $stmt = $db->prepare("UPDATE `cms_ban_users` SET `ban_time`='" . time() . "', `ban_raz`= ? WHERE `id` = '" . $res['id'] . "'");
-                            $stmt->execute([
+                            $stmt_update = $db->prepare("UPDATE `cms_ban_users` SET `ban_time`='" . time() . "', `ban_raz`= ? WHERE `id` = '" . $res['id'] . "'");
+                            $stmt_update->execute([
                                 '--' . $amnesty_msg . '--'
                             ]);
                         }

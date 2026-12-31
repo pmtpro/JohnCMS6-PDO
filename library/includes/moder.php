@@ -13,7 +13,7 @@ defined('_IN_JOHNCMS') or die('Error: restricted access');
 $lng_gal = core::load_lng('gallery');
 
 $obj = new Hashtags($id);  
-$type = isset($_GET['type']) && in_array($_GET['type'], array('dir', 'article')) ? $_GET['type'] : redir404();
+$type = $id && isset($_GET['type']) && in_array($_GET['type'], array('dir', 'article')) ? $_GET['type'] : redir404();
 
 $author = ($type == 'article' && $db->query("SELECT `uploader_id` FROM `library_texts` WHERE `id` = " . $id)->fetchColumn() == $user_id && $user_id) ? 1 : 0;
 $adm || $author ?: redir404();
@@ -91,7 +91,7 @@ if (isset($_POST['submit'])) {
             $sql = '';
             $ph = [
                 $_POST['name'],
-                trim(mb_substr($_POST['announce']), 0, 500)
+                trim(mb_substr($_POST['announce'], 0, 500))
             ];
             if ($_POST['text'] != 'do_not_change') {
                 $sql .= ', `text` = ? ';
@@ -101,7 +101,7 @@ if (isset($_POST['submit'])) {
                 `name` = ?,
                 `announce` = ?' . $sql .
                 (isset($_POST['move']) ? ', `cat_id`="' . intval($_POST['move']) . '"' : '') .
-                ($adm ? ', `count_views`="' . intval($_POST['count_views']) . '", `premod`="' . intval($_POST['premod']) . '", `comments`="' . (isset($_POST['comments']) ? intval($_POST['comments']) : 0) : '') . '" WHERE `id`="' . $id . ' LIMIT 1');
+                ($adm ? ', `count_views`="' . intval($_POST['count_views']) . '", `premod`="' . (isset($_POST['premod']) ? intval($_POST['premod']) : 0) . '", `comments`="' . (isset($_POST['comments']) ? intval($_POST['comments']) : 0) . '"' : '') . ' WHERE `id`=' . $id . ' LIMIT 1');
             $stmt->execute($ph);
             break;
     }

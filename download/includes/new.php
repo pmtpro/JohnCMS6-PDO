@@ -21,6 +21,7 @@ if ($total) {
     // Выводим список новых файлов                            //
     ////////////////////////////////////////////////////////////
     $stmt = $db->query("SELECT * FROM `download` WHERE `time` > '" . (time() - 259200) . "' AND `type` = 'file' ORDER BY `time` DESC LIMIT $start, $kmess");
+    $i = 0;
     while ($newf = $stmt->fetch()) {
         echo $i % 2 ? '<div class="list2">' : '<div class="list1">';
         $fsz = filesize("$newf[adres]/$newf[name]");
