@@ -14,7 +14,7 @@ ini_set('display_errors', '0');
 
 define('_IN_JOHNCMS', 1);
 
-define('VERSION', '6.2.3'); // Инсталлируемая версия
+define('VERSION', '6.2.4'); // Инсталлируемая версия
 
 class install
 {

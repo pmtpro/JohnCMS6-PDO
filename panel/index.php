@@ -111,7 +111,7 @@ if ($act && ($key = array_search($act, $array)) !== false && file_exists('includ
             '</ul>' .
             '</p></div>';
     }
-    echo '<div class="phdr" style="font-size: x-small"><b>JohnCMS 6.2.3</b></div>';
+    echo '<div class="phdr" style="font-size: x-small"><b>JohnCMS 6.2.4</b></div>';
 }
 
 require('../incfiles/end.php');
