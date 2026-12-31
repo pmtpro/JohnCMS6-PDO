@@ -473,7 +473,7 @@ class Rating
             core::$db->exec("INSERT INTO `cms_library_rating` (`user_id`, `st_id`, `point`) VALUES (" . $user_id . ", " . $this->lib_id . ", " . $point . ")");
         }
         
-        header('Location: ' . $_SERVER['HTTP_REFERER']); exit;
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? ('index.php?id=' . $this->lib_id))); exit;
     }
     
     public function get_rate() {

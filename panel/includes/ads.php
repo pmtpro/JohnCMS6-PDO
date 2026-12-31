@@ -239,9 +239,9 @@ switch ($mod) {
                      '<div class="rmenu"><form action="index.php?act=ads&amp;mod=del&amp;id=' . $id . '" method="post">' .
                      '<p>' . $lng['link_deletion_warning'] . '</p>' .
                      '<p><input type="submit" name="submit" value="' . $lng['delete'] . '" /></p>' .
-                     '<input type="hidden" name="ref" value="' . htmlspecialchars($_SERVER['HTTP_REFERER']) . '" />' .
+                     '<input type="hidden" name="ref" value="' . htmlspecialchars($_SERVER['HTTP_REFERER'] ?? 'index.php?act=ads') . '" />' .
                      '</form></div>' .
-                     '<div class="phdr"><a href="' . htmlspecialchars($_SERVER['HTTP_REFERER']) . '">' . $lng['cancel'] . '</a></div>';
+                     '<div class="phdr"><a href="' . htmlspecialchars($_SERVER['HTTP_REFERER'] ?? 'index.php?act=ads') . '">' . $lng['cancel'] . '</a></div>';
             }
         }
         break;
@@ -279,7 +279,7 @@ switch ($mod) {
                 $db->exec("UPDATE `cms_ads` SET `to`='" . ($res['to'] ? 0 : 1) . "' WHERE `id` = '$id'");
             }
         }
-        header('Location: ' . $_SERVER['HTTP_REFERER']); exit;
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? 'index.php?act=ads')); exit;
         break;
 
     default:

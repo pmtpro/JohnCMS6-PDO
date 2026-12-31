@@ -16,5 +16,5 @@ if ($adm) {
     list($num2, $pos2) = explode('|', $arrsort[($type == 'up' ? $posid - 1 : $posid + 1)]);
     $db->exec('UPDATE `library_cats` SET `pos`="' . $pos2 . '" WHERE `id`="' . $num1 . '" LIMIT 1');
     $db->exec('UPDATE `library_cats` SET `pos`="' . $pos1 . '" WHERE `id`="' . $num2 . '" LIMIT 1');
-    header('Location: ' . $_SERVER['HTTP_REFERER']); exit;
+    header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? ('index.php' . ($do == 'dir' ? '?do=dir&id=' . $id : '')))); exit;
 }
