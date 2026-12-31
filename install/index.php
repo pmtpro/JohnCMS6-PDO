@@ -9,6 +9,9 @@
  * @author      http://johncms.com/about
  */
 
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+
 define('_IN_JOHNCMS', 1);
 
 define('VERSION', '6.2.2'); // Инсталлируемая версия
@@ -23,7 +26,7 @@ class install
     static function check_php_errors()
     {
         $error = array();
-        if (version_compare(phpversion(), '7.1.0', '<')) $error[] = 'PHP ' . phpversion();
+        if (PHP_MAJOR_VERSION != 7 || PHP_MINOR_VERSION != 2) $error[] = 'PHP ' . phpversion();
         if (!class_exists('PDO')) $error[] = 'PDO';
         if (!extension_loaded('pdo_mysql')) $error[] = 'pdo_mysql';
         if (!extension_loaded('gd')) $error[] = 'gd';

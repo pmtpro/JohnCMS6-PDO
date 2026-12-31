@@ -149,7 +149,7 @@ if ($id && ($adm || ($user_id && $db->query("SELECT `user_add` FROM `library_cat
 
             if (!empty($_POST['tags'])) {
                 $tags = array_map('trim', explode(',', $_POST['tags']));
-                if (sizeof($tags > 0)) {
+                if (sizeof($tags) > 0) {
                     $obj = new Hashtags($cid);
                     $obj->add_tags($tags);
                     $obj->del_cache();

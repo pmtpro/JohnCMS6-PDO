@@ -39,7 +39,7 @@ if (isset($_POST['submit'])) {
             if (isset($_POST['tags'])) {
                 $obj->del_cache();  
                 $tags = array_map('trim', explode(',', $_POST['tags']));
-                if (sizeof($tags > 0)) {
+                if (sizeof($tags) > 0) {
                     $obj->add_tags($tags);
                 }
             }

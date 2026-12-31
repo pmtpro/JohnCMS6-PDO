@@ -55,7 +55,7 @@ switch ($do) {
         Показываем список авторов темы, с возможностью выбора
         -----------------------------------------------------------------
         */
-        $stmt = $db->query("SELECT *, COUNT(`from`) AS `count` FROM `forum` WHERE `refid` = '$id' GROUP BY `from` ORDER BY `from`");
+        $stmt = $db->query("SELECT `from`, MIN(`user_id`) AS `user_id`, COUNT(`from`) AS `count` FROM `forum` WHERE `refid` = '$id' GROUP BY `from` ORDER BY `from`");
         $total = $stmt->rowCount();
         if ($total > 0) {
             echo '<div class="phdr"><a href="index.php?id=' . $id . '&amp;start=' . $start . '"><b>' . $lng['forum'] . '</b></a> | ' . $lng_forum['filter_on_author'] . '</div>' .

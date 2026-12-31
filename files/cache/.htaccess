@@ -1,2 +1,2 @@
-deny from all
+Require all denied
 AddDefaultCharset UTF-8
