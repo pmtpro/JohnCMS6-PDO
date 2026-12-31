@@ -59,31 +59,29 @@ if ($entry === false) {
     exit;
 }
 
-$path = str_replace('\\', '/', $entry['name']);
-$slash = strrpos($path, '/');
-$fname = $slash === false ? $path : (string) substr($path, $slash + 1);
+$path = $entry['name'];
+$fname = preg_replace('/.*[\\/]/', '', $path);
+$zdir = preg_replace('/[\\/]?[^\\/]*$/', '', $path);
 $tfl = strtolower(functions::format($fname));
 $df = array("asp", "aspx", "shtml", "htd", "php", "php3", "php4", "php5", "phtml", "htt", "cfm", "tpl", "dtd", "hta", "pl", "js", "jsp");
-if ($fname !== '' && $fname !== '.' && $fname !== '..' && !preg_match('/[\x00-\x1f\x7f]/', $fname) && !in_array($tfl, $df)) {
+if ($fname !== '' && !in_array($tfl, $df)) {
     $content = $zip->getFromIndex($f);
     $zip->close();
-    if ($content !== false) {
-        $FileName = "$filesroot/arctemp/$fname";
-        $fid = @fopen($FileName, "wb");
-        $written = false;
-        if ($fid) {
-            if (flock($fid, LOCK_EX)) {
-                $written = fwrite($fid, $content);
-                flock($fid, LOCK_UN);
-            }
-            fclose($fid);
+    if ($content === false) {
+        die('Ошибка: не удалось извлечь файл из архива');
+    }
+    $FileName = "$filesroot/arctemp/$fname";
+    $fid = @ fopen($FileName, "wb");
+    if ($fid) {
+        if (flock($fid, LOCK_EX)) {
+            fwrite($fid, $content);
+            flock($fid, LOCK_UN);
         }
-        if ($written === strlen($content) && is_file($FileName)) {
-            header("location: $filesroot/arctemp/" . rawurlencode($fname));
-            exit;
-        }
+        fclose($fid);
+    }
+    if (is_file("$filesroot/arctemp/$fname")) {
+        header("location: $filesroot/arctemp/$fname"); exit;
     }
 } else {
     $zip->close();
 }
-die('Ошибка: не удалось извлечь файл из архива');

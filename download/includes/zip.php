@@ -72,7 +72,7 @@ if (empty ($_GET['page'])) {
     $page = 1;
 }
 else {
-    $page = max(1, intval($_GET['page']));
+    $page = intval($_GET['page']);
 }
 $start = $page * $kmess - $kmess;
 if ($count < $start + $kmess) {
@@ -81,19 +81,16 @@ if ($count < $start + $kmess) {
     $end = $start + $kmess;
 }
 for ($i = $start; $i < $end; $i++) {
-    $path = str_replace('\\', '/', $list[$i]['name']);
-    $slash = strrpos($path, '/');
-    $fname = $slash === false ? $path : (string) substr($path, $slash + 1);
-    $zdir = $slash === false ? '' : substr($path, 0, $slash);
+    $path = $list[$i]['name'];
+    $fname = preg_replace('/.*[\\/]/', '', $path);
+    $zdir = preg_replace('/[\\/]?[^\\/]*$/', '', $path);
     $tfl = strtolower(functions::format($fname));
     $df = array("asp", "aspx", "shtml", "htd", "php", "php3", "php4", "php5", "phtml", "htt", "cfm", "tpl", "dtd", "hta", "pl", "js", "jsp");
-    $zdir = htmlspecialchars($zdir, ENT_QUOTES, 'UTF-8');
-    $name = htmlspecialchars($fname, ENT_QUOTES, 'UTF-8');
     if ($fname === '' || in_array($tfl, $df)) {
-        echo "$zdir/$name";
+        echo "$zdir/$fname";
     }
     else {
-        echo $zdir . '/<a href="index.php?act=arc&amp;file=' . $file . '&amp;f=' . $i . '&amp;start=' . $start . '">' . $name . '</a>';
+        echo $zdir . '/<a href="index.php?act=arc&amp;file=' . $file . '&amp;f=' . $i . '&amp;start=' . $start . '">' . $fname . '</a>';
     }
     if ($list[$i]['size'] != 0) {
         $sizekb = round($list[$i]['size'] / 1024, 2);
