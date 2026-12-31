@@ -1,4 +1,4 @@
-<?
+<?php
 // --------------------------------------------------------------------------------
 // PhpConcept Library (PCL) Trace 1.0
 // --------------------------------------------------------------------------------
@@ -47,7 +47,7 @@ if (!defined("PCLTRACE_LIB"))
   // These values must be change by PclTrace library functions
   $g_pcl_trace_mode = "memory";
   $g_pcl_trace_filename = "trace.txt";
-  $g_pcl_trace_name = array();
+  $g_pcl_trace_name = null;
   $g_pcl_trace_index = 0;
   $g_pcl_trace_level = 0;
   //$g_pcl_trace_entries = array();
@@ -160,25 +160,25 @@ if (!defined("PCLTRACE_LIB"))
 
     // ----- Update the function entry
     $i = sizeof($g_pcl_trace_entries);
-    $g_pcl_trace_entries[$i][name] = $p_name;
-    $g_pcl_trace_entries[$i][param] = $p_param;
-    $g_pcl_trace_entries[$i][message] = "";
-    $g_pcl_trace_entries[$i][file] = $p_file;
-    $g_pcl_trace_entries[$i][line] = $p_line;
-    $g_pcl_trace_entries[$i][index] = $g_pcl_trace_index;
-    $g_pcl_trace_entries[$i][type] = "1"; // means start of function
+    $g_pcl_trace_entries[$i]['name'] = $p_name;
+    $g_pcl_trace_entries[$i]['param'] = $p_param;
+    $g_pcl_trace_entries[$i]['message'] = "";
+    $g_pcl_trace_entries[$i]['file'] = $p_file;
+    $g_pcl_trace_entries[$i]['line'] = $p_line;
+    $g_pcl_trace_entries[$i]['index'] = $g_pcl_trace_index;
+    $g_pcl_trace_entries[$i]['type'] = "1"; // means start of function
 
     // ----- Update the message entry
     if ($p_message != "")
     {
     $i = sizeof($g_pcl_trace_entries);
-    $g_pcl_trace_entries[$i][name] = "";
-    $g_pcl_trace_entries[$i][param] = "";
-    $g_pcl_trace_entries[$i][message] = $p_message;
-    $g_pcl_trace_entries[$i][file] = $p_file;
-    $g_pcl_trace_entries[$i][line] = $p_line;
-    $g_pcl_trace_entries[$i][index] = $g_pcl_trace_index;
-    $g_pcl_trace_entries[$i][type] = "3"; // means message
+    $g_pcl_trace_entries[$i]['name'] = "";
+    $g_pcl_trace_entries[$i]['param'] = "";
+    $g_pcl_trace_entries[$i]['message'] = $p_message;
+    $g_pcl_trace_entries[$i]['file'] = $p_file;
+    $g_pcl_trace_entries[$i]['line'] = $p_line;
+    $g_pcl_trace_entries[$i]['index'] = $g_pcl_trace_index;
+    $g_pcl_trace_entries[$i]['type'] = "3"; // means message
     }
 
     // ----- Action depending on mode
@@ -230,24 +230,24 @@ if (!defined("PCLTRACE_LIB"))
     if ($p_message != "")
     {
     $i = sizeof($g_pcl_trace_entries);
-    $g_pcl_trace_entries[$i][name] = "";
-    $g_pcl_trace_entries[$i][param] = "";
-    $g_pcl_trace_entries[$i][message] = $p_message;
-    $g_pcl_trace_entries[$i][file] = $p_file;
-    $g_pcl_trace_entries[$i][line] = $p_line;
-    $g_pcl_trace_entries[$i][index] = $g_pcl_trace_index;
-    $g_pcl_trace_entries[$i][type] = "3"; // means message
+    $g_pcl_trace_entries[$i]['name'] = "";
+    $g_pcl_trace_entries[$i]['param'] = "";
+    $g_pcl_trace_entries[$i]['message'] = $p_message;
+    $g_pcl_trace_entries[$i]['file'] = $p_file;
+    $g_pcl_trace_entries[$i]['line'] = $p_line;
+    $g_pcl_trace_entries[$i]['index'] = $g_pcl_trace_index;
+    $g_pcl_trace_entries[$i]['type'] = "3"; // means message
     }
 
     // ----- Update the function entry
     $i = sizeof($g_pcl_trace_entries);
-    $g_pcl_trace_entries[$i][name] = $v_name;
-    $g_pcl_trace_entries[$i][param] = $p_return;
-    $g_pcl_trace_entries[$i][message] = "";
-    $g_pcl_trace_entries[$i][file] = $p_file;
-    $g_pcl_trace_entries[$i][line] = $p_line;
-    $g_pcl_trace_entries[$i][index] = $g_pcl_trace_index;
-    $g_pcl_trace_entries[$i][type] = "2"; // means end of function
+    $g_pcl_trace_entries[$i]['name'] = $v_name;
+    $g_pcl_trace_entries[$i]['param'] = is_array($p_return) ? 'Array' : $p_return;
+    $g_pcl_trace_entries[$i]['message'] = "";
+    $g_pcl_trace_entries[$i]['file'] = $p_file;
+    $g_pcl_trace_entries[$i]['line'] = $p_line;
+    $g_pcl_trace_entries[$i]['index'] = $g_pcl_trace_index;
+    $g_pcl_trace_entries[$i]['type'] = "2"; // means end of function
 
     // ----- Action depending on mode
     PclTraceAction($g_pcl_trace_entries[$i]);
@@ -274,13 +274,13 @@ if (!defined("PCLTRACE_LIB"))
 
     // ----- Update the entry
     $i = sizeof($g_pcl_trace_entries);
-    $g_pcl_trace_entries[$i][name] = "";
-    $g_pcl_trace_entries[$i][param] = "";
-    $g_pcl_trace_entries[$i][message] = $p_message;
-    $g_pcl_trace_entries[$i][file] = $p_file;
-    $g_pcl_trace_entries[$i][line] = $p_line;
-    $g_pcl_trace_entries[$i][index] = $g_pcl_trace_index;
-    $g_pcl_trace_entries[$i][type] = "3"; // means message of function
+    $g_pcl_trace_entries[$i]['name'] = "";
+    $g_pcl_trace_entries[$i]['param'] = "";
+    $g_pcl_trace_entries[$i]['message'] = $p_message;
+    $g_pcl_trace_entries[$i]['file'] = $p_file;
+    $g_pcl_trace_entries[$i]['line'] = $p_line;
+    $g_pcl_trace_entries[$i]['index'] = $g_pcl_trace_index;
+    $g_pcl_trace_entries[$i]['type'] = "3"; // means message of function
 
     // ----- Action depending on mode
     PclTraceAction($g_pcl_trace_entries[$i]);
@@ -307,13 +307,13 @@ if (!defined("PCLTRACE_LIB"))
 
     // ----- Update the entry
     $i = sizeof($g_pcl_trace_entries);
-    $g_pcl_trace_entries[$i][name] = "";
-    $g_pcl_trace_entries[$i][param] = "";
-    $g_pcl_trace_entries[$i][message] = $p_message;
-    $g_pcl_trace_entries[$i][file] = $p_file;
-    $g_pcl_trace_entries[$i][line] = $p_line;
-    $g_pcl_trace_entries[$i][index] = $g_pcl_trace_index;
-    $g_pcl_trace_entries[$i][type] = "4"; // means simple message
+    $g_pcl_trace_entries[$i]['name'] = "";
+    $g_pcl_trace_entries[$i]['param'] = "";
+    $g_pcl_trace_entries[$i]['message'] = $p_message;
+    $g_pcl_trace_entries[$i]['file'] = $p_file;
+    $g_pcl_trace_entries[$i]['line'] = $p_line;
+    $g_pcl_trace_entries[$i]['index'] = $g_pcl_trace_index;
+    $g_pcl_trace_entries[$i]['type'] = "4"; // means simple message
 
     // ----- Action depending on mode
     PclTraceAction($g_pcl_trace_entries[$i]);
@@ -363,14 +363,14 @@ if (!defined("PCLTRACE_LIB"))
       // ---- Row header
       echo "<tr>";
       echo "<td><table width=100% border=0 cellspacing=0 cellpadding=0><tr>";
-      $n = ($g_pcl_trace_entries[$i][index]+1)*10;
+      $n = ($g_pcl_trace_entries[$i]['index']+1)*10;
       echo "<td width=".$n."><table width=100% border=0 cellspacing=0 cellpadding=0><tr>";
 
-      for ($j=0; $j<=$g_pcl_trace_entries[$i][index]; $j++)
+      for ($j=0; $j<=$g_pcl_trace_entries[$i]['index']; $j++)
       {
-        if ($j==$g_pcl_trace_entries[$i][index])
+        if ($j==$g_pcl_trace_entries[$i]['index'])
         {
-          if (($g_pcl_trace_entries[$i][type] == 1) || ($g_pcl_trace_entries[$i][type] == 2))
+          if (($g_pcl_trace_entries[$i]['type'] == 1) || ($g_pcl_trace_entries[$i]['type'] == 2))
           echo "<td width=10><div align=center><font size=2 face=$v_font>+</font></div></td>";
         }
         else
@@ -380,27 +380,27 @@ if (!defined("PCLTRACE_LIB"))
       echo "</tr></table></td>";
 
       echo "<td width=2></td>";
-      switch ($g_pcl_trace_entries[$i][type]) {
+      switch ($g_pcl_trace_entries[$i]['type']) {
         case 1:
-          echo "<td><font size=2 face=$v_font>".$g_pcl_trace_entries[$i][name]."(".$g_pcl_trace_entries[$i][param].")</font></td>";
+          echo "<td><font size=2 face=$v_font>".$g_pcl_trace_entries[$i]['name']."(".$g_pcl_trace_entries[$i]['param'].")</font></td>";
         break;
         case 2:
-          echo "<td><font size=2 face=$v_font>".$g_pcl_trace_entries[$i][name]."()=".$g_pcl_trace_entries[$i][param]."</font></td>";
+          echo "<td><font size=2 face=$v_font>".$g_pcl_trace_entries[$i]['name']."()=".$g_pcl_trace_entries[$i]['param']."</font></td>";
         break;
         case 3:
         case 4:
           echo "<td><table width=100% border=0 cellspacing=0 cellpadding=0><td width=20></td><td>";
-          echo "<font size=2 face=$v_font>".$g_pcl_trace_entries[$i][message]."</font>";
+          echo "<font size=2 face=$v_font>".$g_pcl_trace_entries[$i]['message']."</font>";
           echo "</td></table></td>";
         break;
         default:
-        echo "<td><font size=2 face=$v_font>".$g_pcl_trace_entries[$i][name]."(".$g_pcl_trace_entries[$i][param].")</font></td>";
+        echo "<td><font size=2 face=$v_font>".$g_pcl_trace_entries[$i]['name']."(".$g_pcl_trace_entries[$i]['param'].")</font></td>";
       }
       echo "</tr></table></td>";
       echo "<td width=5></td>";
-      echo "<td><font size=1 face=$v_font>".basename($g_pcl_trace_entries[$i][file])."</font></td>";
+      echo "<td><font size=1 face=$v_font>".basename($g_pcl_trace_entries[$i]['file'])."</font></td>";
       echo "<td width=5></td>";
-      echo "<td><font size=1 face=$v_font>".$g_pcl_trace_entries[$i][line]."</font></td>";
+      echo "<td><font size=1 face=$v_font>".$g_pcl_trace_entries[$i]['line']."</font></td>";
       echo "</tr>";
     }
 
@@ -437,14 +437,14 @@ if (!defined("PCLTRACE_LIB"))
 
     if ($g_pcl_trace_mode == "normal")
     {
-      for ($i=0; $i<$p_entry[index]; $i++)
+      for ($i=0; $i<$p_entry['index']; $i++)
         echo "---";
-      if ($p_entry[type] == 1)
-        echo "<b>".$p_entry[name]."</b>(".$p_entry[param].") : ".$p_entry[message]." [".$p_entry[file].", ".$p_entry[line]."]<br>";
-      else if ($p_entry[type] == 2)
-        echo "<b>".$p_entry[name]."</b>()=".$p_entry[param]." : ".$p_entry[message]." [".$p_entry[file].", ".$p_entry[line]."]<br>";
+      if ($p_entry['type'] == 1)
+        echo "<b>".$p_entry['name']."</b>(".$p_entry['param'].") : ".$p_entry['message']." [".$p_entry['file'].", ".$p_entry['line']."]<br>";
+      else if ($p_entry['type'] == 2)
+        echo "<b>".$p_entry['name']."</b>()=".$p_entry['param']." : ".$p_entry['message']." [".$p_entry['file'].", ".$p_entry['line']."]<br>";
       else
-        echo $p_entry[message]." [".$p_entry[file].", ".$p_entry[line]."]<br>";
+        echo $p_entry['message']." [".$p_entry['file'].", ".$p_entry['line']."]<br>";
     }
   }
   // --------------------------------------------------------------------------------
