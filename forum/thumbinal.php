@@ -92,8 +92,8 @@ if ($file && file_exists('../files/forum/attach/' . $file)) {
 				$y += $rs_radius;
 				$x += $rs_radius;
 
-				imageline($corner, $x, $y, $rs_size, $y, $trans);
-				imageline($corner, 0, $y, $rs_size - $x, $y, $trans);
+				imageline($corner, (int) $x, $y, $rs_size, $y, $trans);
+				imageline($corner, 0, $y, (int) ($rs_size - $x), $y, $trans);
 
 				$lx = $x;
 				$ly = $y;
