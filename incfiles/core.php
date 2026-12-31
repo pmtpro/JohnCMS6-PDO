@@ -55,6 +55,7 @@ $set = core::$system_set; // Системные настройки
 $lng = core::$lng; // Фразы языка
 $is_mobile = core::$is_mobile; // Определение мобильного браузера
 $home = $set['homeurl']; // Домашняя страница
+$homeurl = $home;
 $db = core::$db;
 
 /*

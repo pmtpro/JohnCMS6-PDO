@@ -22,18 +22,17 @@ echo '<div class="phdr"><a href="index.php"><b>' . $lng['admin_panel'] . '</b></
 Настройки карты сайта
 -----------------------------------------------------------------
 */
+$sitemap_sql = "INSERT INTO `cms_settings` (`key`, `val`) VALUES ('sitemap', ?)
+    ON DUPLICATE KEY UPDATE `val` = VALUES(`val`)";
+$sitemap_defaults = array (
+    'forum' => 1,
+    'lib' => 1,
+    'users' => 0,
+    'browsers' => 0
+);
 if (isset($_GET['reset'])) {
-    // Задаем настройки по умолчанию
-    $settings = array (
-        'forum' => 1,
-        'lib' => 1,
-        'users' => 0,
-        'browsers' => 0
-    );
-    $stmt = $db->prepare("UPDATE `cms_settings` SET
-        `val` = ?
-        WHERE `key` = 'sitemap'
-    ");
+    $settings = $sitemap_defaults;
+    $stmt = $db->prepare($sitemap_sql);
     $stmt->execute([
         serialize($settings)
     ]);
@@ -44,17 +43,14 @@ if (isset($_GET['reset'])) {
     $settings['lib'] = isset($_POST['lib']);
     $settings['users'] = isset($_POST['users']) && $_POST['users'] == 1 ? 1 : 0;
     $settings['browsers'] = isset($_POST['browsers']) && $_POST['browsers'] == 1 ? 1 : 0;
-    $stmt = $db->prepare("UPDATE `cms_settings` SET
-        `val` = ?
-        WHERE `key` = 'sitemap'
-    ");
+    $stmt = $db->prepare($sitemap_sql);
     $stmt->execute([
         serialize($settings)
     ]);
     echo '<div class="gmenu"><p>' . $lng['settings_saved'] . '</p></div>';
 } else {
     // Получаем сохраненные настройки
-    $settings = unserialize($set['sitemap']);
+    $settings = isset($set['sitemap']) ? unserialize($set['sitemap']) : $sitemap_defaults;
 }
 
 /*
