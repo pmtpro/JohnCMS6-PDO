@@ -27,6 +27,7 @@ function get_top($order = 'postforum') {
 
     if ($stmt->rowCount()) {
         $out = '';
+        $i = 0;
         while ($res = $stmt->fetch()) {
             $out .= $i % 2 ? '<div class="list2">' : '<div class="list1">';
             $out .= functions::display_user($res, array ('header' => ('<b>' . $res[$order]) . '</b>')) . '</div>';
@@ -34,7 +35,7 @@ function get_top($order = 'postforum') {
         }
         return $out;
     } else {
-        return '<div class="menu"><p>' . $lng['list_empty'] . '</p></div>';
+        return '<div class="menu"><p>' . core::$lng['list_empty'] . '</p></div>';
     }
 }
 
@@ -86,6 +87,7 @@ switch ($mod) {
             echo '<div class="topmenu">' . functions::display_menu($menu) . '</div>';
             $stmt = $db->query("SELECT *, (`karma_plus` - `karma_minus`) AS `karma` FROM `users` WHERE (`karma_plus` - `karma_minus`) > 0 ORDER BY `karma` DESC LIMIT 9");
             if ($stmt->rowCount()) {
+                $i = 0;
                 while ($res = $stmt->fetch()) {
                     echo $i % 2 ? '<div class="list2">' : '<div class="list1">';
                     echo functions::display_user($res, array ('header' => ('<b>' . $res['karma']) . '</b>')) . '</div>';
