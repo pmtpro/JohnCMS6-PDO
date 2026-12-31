@@ -2651,6 +2651,7 @@ class upload {
      */
     function getsize($size) {
         $last = strtolower($size{strlen($size)-1});
+        if (in_array($last, array('g', 'm', 'k'))) $size = substr($size, 0, -1);
         switch($last) {
             case 'g':
                 $size *= 1024;
