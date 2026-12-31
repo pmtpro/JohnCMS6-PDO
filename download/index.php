@@ -25,18 +25,13 @@ if (!$set['mod_down'] && $rights < 7) {
     $error = $lng_dl['downloads_closed'];
 } elseif ($set['mod_down'] == 1 && !$user_id) {
     $error = $lng['access_guest_forbidden'];
+} elseif (($act === 'zip' || $act === 'arc') && !extension_loaded('zip')) {
+    $error = 'PHP extension zip is required.';
 }
 if ($error) {
     require_once('../incfiles/head.php');
     echo '<div class="rmenu"><p>' . $error . '</p></div>';
     require_once("../incfiles/end.php");
-    exit;
-}
-
-if (($act === 'zip' || $act === 'arc') && !extension_loaded('zip')) {
-    require_once('../incfiles/head.php');
-    echo functions::display_error('PHP extension zip is required.', '<a href="index.php">' . $lng['back'] . '</a>');
-    require_once('../incfiles/end.php');
     exit;
 }
 

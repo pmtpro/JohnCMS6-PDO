@@ -53,10 +53,7 @@ if ($zip->open($adrfile['adres'] . '/' . $adrfile['name']) !== true) {
 $entry = $f < $zip->numFiles ? $zip->statIndex($f) : false;
 if ($entry === false) {
     $zip->close();
-    require_once ('../incfiles/head.php');
-    echo "Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>";
-    require_once ('../incfiles/end.php');
-    exit;
+    die("Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>");
 }
 
 $path = $entry['name'];
