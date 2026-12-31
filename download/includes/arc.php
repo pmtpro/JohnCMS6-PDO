@@ -47,17 +47,14 @@ if ($error) {
 $zip = new ZipArchive();
 $f = (int) $_GET['f'];
 if ($zip->open($adrfile['adres'] . '/' . $adrfile['name']) !== true) {
-    require_once ('../incfiles/head.php');
-    echo 'Ошибка: не удалось открыть архив';
-    require_once ('../incfiles/end.php');
-    exit;
+    die('Ошибка: не удалось открыть архив');
 }
 
 $entry = $f < $zip->numFiles ? $zip->statIndex($f) : false;
 if ($entry === false) {
     $zip->close();
     require_once ('../incfiles/head.php');
-    echo 'Не выбран файл из архива';
+    echo "Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>";
     require_once ('../incfiles/end.php');
     exit;
 }
@@ -89,6 +86,4 @@ if ($fname !== '' && $fname !== '.' && $fname !== '..' && !preg_match('/[\x00-\x
 } else {
     $zip->close();
 }
-require_once ('../incfiles/head.php');
-echo 'Ошибка: не удалось извлечь файл из архива';
-require_once ('../incfiles/end.php');
+die('Ошибка: не удалось извлечь файл из архива');

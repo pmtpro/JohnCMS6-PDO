@@ -48,8 +48,7 @@ if ($error) {
 }
 $zip = new ZipArchive();
 if ($zip->open($adrfile['adres'] . '/' . $adrfile['name']) !== true) {
-    echo 'Ошибка: не удалось открыть архив';
-    return;
+    die('Ошибка: не удалось открыть архив');
 }
 
 $count = $zip->numFiles;
@@ -59,8 +58,7 @@ for ($i = 0; $i < $count; $i++) {
     $entry = $zip->statIndex($i);
     if ($entry === false) {
         $zip->close();
-        echo 'Ошибка: не удалось прочитать архив';
-        return;
+        die('Ошибка: не удалось прочитать архив');
     }
     $list[] = $entry;
     $sizelist2 += $entry['size'];
