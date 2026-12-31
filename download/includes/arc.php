@@ -22,7 +22,7 @@ if (!$file) {
     require_once ('../incfiles/end.php');
     exit;
 }
-if (!isset($_GET['f']) || !is_string($_GET['f']) || !ctype_digit($_GET['f'])) {
+if (!isset($_GET['f']) || !is_string($_GET['f']) || !preg_match('/^[0-9]+$/D', $_GET['f'])) {
     require_once ('../incfiles/head.php');
     echo "Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>";
     require_once ('../incfiles/end.php');
@@ -46,8 +46,9 @@ if ($error) {
 }
 $zip = new ZipArchive();
 $f = (int) $_GET['f'];
-if ($zip->open($adrfile['adres'] . '/' . $adrfile['name']) !== true) {
-    die('Ошибка: не удалось открыть архив');
+$result = $zip->open($adrfile['adres'] . '/' . $adrfile['name']);
+if ($result !== true) {
+    die("Ошибка: " . $result);
 }
 
 $entry = $f < $zip->numFiles ? $zip->statIndex($f) : false;
