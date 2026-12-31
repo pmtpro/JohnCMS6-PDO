@@ -98,10 +98,11 @@ if ($search && !$error) {
         if ($mod == 'history') {
             $stmt = $db->query("SELECT `cms_users_iphistory`.*, `users`.`name`, `users`.`rights`, `users`.`lastdate`, `users`.`sex`, `users`.`status`, `users`.`datereg`, `users`.`id`, `users`.`browser`
                 FROM `cms_users_iphistory` LEFT JOIN `users` ON `cms_users_iphistory`.`user_id` = `users`.`id`
-                WHERE `cms_users_iphistory`.`id` IN (
-                    SELECT MIN(`id`) FROM `cms_users_iphistory`
-                    WHERE `ip` BETWEEN $ip1 AND $ip2 OR `ip_via_proxy` BETWEEN $ip1 AND $ip2
-                    GROUP BY `user_id`
+                WHERE `cms_users_iphistory`.`id` = (
+                    SELECT `h`.`id` FROM `cms_users_iphistory` AS `h`
+                    WHERE `h`.`user_id` = `cms_users_iphistory`.`user_id`
+                    AND (`h`.`ip` BETWEEN $ip1 AND $ip2 OR `h`.`ip_via_proxy` BETWEEN $ip1 AND $ip2)
+                    ORDER BY `h`.`id` ASC LIMIT 1
                 )
                 ORDER BY `ip` ASC, `name` ASC LIMIT $start, $kmess
             ");

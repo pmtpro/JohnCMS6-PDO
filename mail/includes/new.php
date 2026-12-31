@@ -23,10 +23,10 @@ if($total == 1) {
 if($total) {
 	if($total > $kmess) echo '<div class="topmenu">' . functions::display_pagination('index.php?act=new&amp;', $start, $total, $kmess) . '</div>';
 	//Групируем по контактам
-	$stmt = $db->query("SELECT `users`.* FROM `cms_mail`
+	$stmt = $db->query("SELECT DISTINCT `users`.*, `cms_contact`.`time` AS `contact_time` FROM `cms_mail`
 		LEFT JOIN `users` ON `cms_mail`.`user_id`=`users`.`id`
-		LEFT JOIN `cms_contact` ON `cms_mail`.`user_id`=`cms_contact`.`user_id`
-		WHERE `cms_mail`.`from_id`='" . $user_id . "' AND `cms_mail`.`read`='0' AND `cms_mail`.`spam`='0' GROUP BY `cms_mail`.`user_id` ORDER BY MAX(`cms_contact`.`time`) DESC LIMIT " . $start . "," . $kmess
+		LEFT JOIN `cms_contact` ON `cms_mail`.`user_id`=`cms_contact`.`from_id` AND `cms_contact`.`user_id`='$user_id'
+		WHERE `cms_mail`.`from_id`='" . $user_id . "' AND `cms_mail`.`read`='0' AND `cms_mail`.`spam`='0' ORDER BY `contact_time` DESC LIMIT " . $start . "," . $kmess
     );
     $i = 0;
 	while ($row = $stmt->fetch()) {

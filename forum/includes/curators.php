@@ -21,9 +21,9 @@ if (core::$user_rights >= 7) {
         exit;
     }
     $topic = $stmt->fetch();
-    $stmt = $db->query("SELECT `forum`.`from`, MIN(`forum`.`user_id`) AS `user_id`
+    $stmt = $db->query("SELECT DISTINCT `forum`.`from`, `forum`.`user_id`
         FROM `forum` LEFT JOIN `users` ON `forum`.`user_id` = `users`.`id`
-        WHERE `forum`.`refid`='$id' AND `users`.`rights` < 6 AND `users`.`rights` != 3 GROUP BY `forum`.`from` ORDER BY `forum`.`from`");
+        WHERE `forum`.`refid`='$id' AND `users`.`rights` < 6 AND `users`.`rights` != 3 ORDER BY `forum`.`from`");
     $total = $stmt->rowCount();
     echo '<div class="phdr"><a href="index.php?id=' . $id . '&amp;start=' . $start . '"><b>' . $lng['forum'] . '</b></a> | ' . $lng_forum['curators'] . '</div>' .
          '<div class="bmenu">' . _e($topic['text']) . '</div>';

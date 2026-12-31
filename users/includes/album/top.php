@@ -25,9 +25,13 @@ switch ($mod) {
         }
         $title = $lng_profile['unread_comments'];
         $select = "";
-        $join = "INNER JOIN `cms_album_comments` ON `cms_album_files`.`id` = `cms_album_comments`.`sub_id`";
-        $where = "`cms_album_files`.`user_id` = '" . core::$user_id . "' AND `cms_album_files`.`unread_comments` = 1 GROUP BY `cms_album_files`.`id`";
-        $order = "MIN(`cms_album_comments`.`time`) DESC";
+        $join = "INNER JOIN `cms_album_comments` ON `cms_album_comments`.`id` = (
+            SELECT `c`.`id` FROM `cms_album_comments` AS `c`
+            WHERE `c`.`sub_id` = `cms_album_files`.`id`
+            ORDER BY `c`.`time` DESC, `c`.`id` DESC LIMIT 1
+        )";
+        $where = "`cms_album_files`.`user_id` = '" . core::$user_id . "' AND `cms_album_files`.`unread_comments` = 1";
+        $order = "`cms_album_comments`.`time` DESC";
         $link = '&amp;mod=my_new_comm';
         break;
 
@@ -40,9 +44,13 @@ switch ($mod) {
         $total = $db->query("SELECT COUNT(DISTINCT `sub_id`) FROM `cms_album_comments` WHERE `time` >" . (time() - 86400))->fetchColumn();
         $title = $lng_profile['new_comments'];
         $select = "";
-        $join = "INNER JOIN `cms_album_comments` ON `cms_album_files`.`id` = `cms_album_comments`.`sub_id`";
-        $where = "`cms_album_comments`.`time` > " . (time() - 86400) . " GROUP BY `cms_album_files`.`id`";
-        $order = "MIN(`cms_album_comments`.`time`) DESC";
+        $join = "INNER JOIN `cms_album_comments` ON `cms_album_comments`.`id` = (
+            SELECT `c`.`id` FROM `cms_album_comments` AS `c`
+            WHERE `c`.`sub_id` = `cms_album_files`.`id`
+            ORDER BY `c`.`time` DESC, `c`.`id` DESC LIMIT 1
+        )";
+        $where = "`cms_album_comments`.`time` > " . (time() - 86400);
+        $order = "`cms_album_comments`.`time` DESC";
         $link = '&amp;mod=last_comm';
         break;
 

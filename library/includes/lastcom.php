@@ -17,7 +17,11 @@ if ($db->query('SELECT COUNT(*) FROM `cms_library_comments`')->fetchColumn() > 0
 $stmt = $db->query('SELECT `cms_library_comments`.`user_id` , `cms_library_comments`.`text` , `library_texts`.`name` , `library_texts`.`count_comments` , `library_texts`.`id` , `cms_library_comments`.`time` 
 FROM `cms_library_comments` 
 JOIN `library_texts` ON `cms_library_comments`.`sub_id` = `library_texts`.`id` 
-WHERE `cms_library_comments`.`id` IN (SELECT MIN(`id`) FROM `cms_library_comments` GROUP BY `sub_id`)
+WHERE `cms_library_comments`.`id` = (
+    SELECT `id` FROM `cms_library_comments` AS `c`
+    WHERE `c`.`sub_id` = `library_texts`.`id`
+    ORDER BY `c`.`time` DESC, `c`.`id` DESC LIMIT 1
+)
 ORDER BY `cms_library_comments`.`time` DESC 
 LIMIT 20');    
     
