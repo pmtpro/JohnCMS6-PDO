@@ -124,7 +124,7 @@ if ($id && ($adm || ($user_id && $db->query("SELECT `user_add` FROM `library_cat
                 if ($handle->image_src_y > 240) {
                     $handle->image_resize = true;
                     $handle->image_x = 240;
-                    $handle->image_y = $handle->image_src_y * (240 / $handle->image_src_x);
+                    $handle->image_y = (int) ($handle->image_src_y * (240 / $handle->image_src_x));
                 } else {
                     $handle->image_x = $handle->image_src_x;
                     $handle->image_y = $handle->image_src_y;

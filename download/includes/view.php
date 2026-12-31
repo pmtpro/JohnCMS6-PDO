@@ -55,8 +55,8 @@ $filtime = filemtime("$adrfile[adres]/$adrfile[name]");
 $filtime = date("d.m.Y", $filtime);
 
 $dnam1 = $db->query("select * from `download` where type = 'cat' and id = '" . $adrfile['refid'] . "' LIMIT 1;")->fetch();
-$dirname = "$dnam1[text]";
-$dirid = "$dnam1[id]";
+$dirname = $dnam1['text'] ?? '';
+$dirid = $dnam1['id'] ?? '';
 $nadir = $adrfile['refid'];
 echo '<div class="phdr"><a href="index.php"><b>' . $lng['downloads'] . '</b></a>';
 // Получаем структуру каталогов
@@ -65,7 +65,7 @@ while ($nadir != "" && $nadir != "0") {
     $dnamm1 = $db->query("select * from `download` where type = 'cat' and id = '" . $nadir . "' LIMIT 1;")->fetch();
     $dnamm3 = $db->query("select * from `download` where type = 'cat' and id = '" . $dnamm1['refid'] . "' LIMIT 1;")->fetch();
     $nadir = $dnamm1['refid'];
-    $dirname = $dnamm3['text'];
+    $dirname = $dnamm3['text'] ?? '';
 }
 echo '</div><div class="menu"><p>';
 echo '<b>' . $lng_dl['file'] . ': <span class="red">' . $adrfile['name'] . '</span></b><br/>' .

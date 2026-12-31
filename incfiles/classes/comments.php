@@ -349,7 +349,7 @@ class comments
         ");
         $stmt->execute([
             $message,
-            $attributes
+            serialize($attributes)
         ]);
         // Обновляем статистику пользователя
         core::$db->exec("UPDATE `users` SET `komm` = '" . (++core::$user_data['komm']) . "', `lastpost` = '" . time() . "' WHERE `id` = '" . $this->user_id . "'");
@@ -404,7 +404,7 @@ class comments
         // Проверка на повтор сообщений
         if (!$error && $rpt_check) {
             $res = core::$db->query("SELECT `text` FROM `" . $this->comments_table . "` WHERE `user_id` = '" . $this->user_id . "' ORDER BY `id` DESC LIMIT 1")->fetch();
-            if (mb_strtolower($message) == mb_strtolower($res['text'])) {
+            if ($res && mb_strtolower($message) == mb_strtolower($res['text'])) {
                 $error[] = core::$lng['error_message_exists'];
             }
         }
@@ -430,7 +430,8 @@ class comments
         $total = core::$db->query("SELECT COUNT(*) FROM `" . $this->comments_table . "` WHERE `sub_id` = '" . $this->sub_id . "'")->fetchColumn();
         if ($update) {
             // Обновляем счетчики в таблице объекта
-            core::$db->exec("UPDATE `" . $this->object_table . "` SET `comm_count` = '$total' WHERE `id` = '" . $this->sub_id . "'");
+            $count_field = $this->object_table == 'library_texts' ? 'count_comments' : 'comm_count';
+            core::$db->exec("UPDATE `" . $this->object_table . "` SET `" . $count_field . "` = '$total' WHERE `id` = '" . $this->sub_id . "'");
         }
         return $total;
     }
