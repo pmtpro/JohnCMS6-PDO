@@ -46,42 +46,35 @@ if ($error) {
     require_once ('../incfiles/end.php');
     exit;
 }
-$zip = new PclZip("$adrfile[adres]/$adrfile[name]");
-
-if (($list = $zip->listContent()) == 0) {
-    die("Ошибка: " . $zip->errorInfo(true));
+$zip = new ZipArchive();
+if ($zip->open($adrfile['adres'] . '/' . $adrfile['name']) !== true) {
+    echo 'Ошибка: не удалось открыть архив';
+    return;
 }
-$sizelist = '';
-$savelist = '';
-for ($i = 0; $i < sizeof($list); $i++) {
-    for (reset($list[$i]); $key = key($list[$i]); next($list[$i])) {
-        $listcontent = "[$i]--$key:" . $list[$i][$key] . "";
-        $zfilesize = strstr($listcontent, '--size');
-        $zfilesize = str_replace('--size:', '', $zfilesize);
-        $zfilesize = str_replace($zfilesize, $zfilesize . '|', $zfilesize);
-        $sizelist .= $zfilesize;
 
-        $zfile = strstr($listcontent, "--filename");
-        $zfile = str_replace('--filename:', '', $zfile);
-        $zfile = str_replace($zfile, $zfile . '|', $zfile);
-        $savelist .= $zfile;
+$count = $zip->numFiles;
+$sizelist2 = 0;
+$list = array();
+for ($i = 0; $i < $count; $i++) {
+    $entry = $zip->statIndex($i);
+    if ($entry === false) {
+        $zip->close();
+        echo 'Ошибка: не удалось прочитать архив';
+        return;
     }
+    $list[] = $entry;
+    $sizelist2 += $entry['size'];
 }
-$sizefiles2 = explode('|', $sizelist);
-$sizelist2 = array_sum($sizefiles2);
+$zip->close();
 $obkb = round($sizelist2 / 1024, 2);
 
-$preview = "$savelist";
-$preview = explode("|", $preview);
-
-$count = count($preview) - 1;
 echo '<b>' . htmlspecialchars($adrfile['name']) . "</b><br/>Всего файлов: $count<br/>Вес распакованного архива: $obkb кб<br/>Вы можете скачать отдельные файлы из этого архива<hr/>";
 
 if (empty ($_GET['page'])) {
     $page = 1;
 }
 else {
-    $page = intval($_GET['page']);
+    $page = max(1, intval($_GET['page']));
 }
 $start = $page * $kmess - $kmess;
 if ($count < $start + $kmess) {
@@ -90,21 +83,22 @@ if ($count < $start + $kmess) {
     $end = $start + $kmess;
 }
 for ($i = $start; $i < $end; $i++) {
-    $sizefiles = explode("|", $sizelist);
-    $selectfile = explode("|", $savelist);
-    $path = $selectfile[$i];
-    $fname = preg_replace('/.*[\\/]/', '', $path);
-    $zdir = preg_replace('/[\\/]?[^\\/]*$/', '', $path);
+    $path = str_replace('\\', '/', $list[$i]['name']);
+    $slash = strrpos($path, '/');
+    $fname = $slash === false ? $path : (string) substr($path, $slash + 1);
+    $zdir = $slash === false ? '' : substr($path, 0, $slash);
     $tfl = strtolower(functions::format($fname));
     $df = array("asp", "aspx", "shtml", "htd", "php", "php3", "php4", "php5", "phtml", "htt", "cfm", "tpl", "dtd", "hta", "pl", "js", "jsp");
-    if (in_array($tfl, $df)) {
-        echo "$zdir/$fname";
+    $zdir = htmlspecialchars($zdir, ENT_QUOTES, 'UTF-8');
+    $name = htmlspecialchars($fname, ENT_QUOTES, 'UTF-8');
+    if ($fname === '' || in_array($tfl, $df)) {
+        echo "$zdir/$name";
     }
     else {
-        echo $zdir . '/<a href="index.php?act=arc&amp;file=' . $file . '&amp;f=' . $i . '&amp;start=' . $start . '">' . $fname . '</a>';
+        echo $zdir . '/<a href="index.php?act=arc&amp;file=' . $file . '&amp;f=' . $i . '&amp;start=' . $start . '">' . $name . '</a>';
     }
-    if ($sizefiles[$i] != "0") {
-        $sizekb = round($sizefiles[$i] / 1024, 2);
+    if ($list[$i]['size'] != 0) {
+        $sizekb = round($list[$i]['size'] / 1024, 2);
         echo " ($sizekb KB)";
     }
 

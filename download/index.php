@@ -14,7 +14,6 @@ $headmod = 'load';
 require_once('../incfiles/core.php');
 $lng_dl = core::load_lng('downloads');
 require_once('../incfiles/lib/mp3.php');
-require_once('../incfiles/lib/pclzip.lib.php');
 $textl = $lng['downloads'];
 $filesroot = '../download';
 $screenroot = $filesroot . '/screen';
@@ -31,6 +30,13 @@ if ($error) {
     require_once('../incfiles/head.php');
     echo '<div class="rmenu"><p>' . $error . '</p></div>';
     require_once("../incfiles/end.php");
+    exit;
+}
+
+if (($act === 'zip' || $act === 'arc') && !extension_loaded('zip')) {
+    require_once('../incfiles/head.php');
+    echo functions::display_error('PHP extension zip is required.', '<a href="index.php">' . $lng['back'] . '</a>');
+    require_once('../incfiles/end.php');
     exit;
 }
 

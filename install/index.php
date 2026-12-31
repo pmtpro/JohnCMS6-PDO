@@ -28,6 +28,7 @@ class install
         if (!extension_loaded('pdo_mysql')) $error[] = 'pdo_mysql';
         if (!extension_loaded('gd')) $error[] = 'gd';
         if (!extension_loaded('zlib')) $error[] = 'zlib';
+        if (!extension_loaded('zip')) $error[] = 'zip';
         if (!extension_loaded('mbstring')) $error[] = 'mbstring';
 
         return !empty($error) ? $error : false;
