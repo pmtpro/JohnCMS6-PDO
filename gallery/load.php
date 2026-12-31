@@ -29,7 +29,7 @@ if ($flood) {
 }
 
 $stmt = $db->query("select * from `gallery` where id='" . $id . "' AND `type` = 'al' LIMIT 1;");
-if ($stmt->rowCount()) {
+if (!$stmt->rowCount()) {
     echo "ERROR<br/><a href='index.php'>Back</a><br/>";
     require_once('../incfiles/end.php');
     exit;

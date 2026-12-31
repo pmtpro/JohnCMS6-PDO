@@ -25,7 +25,7 @@ JohnCMS Content Management System is for the construction of the sites that will
 - and many other things...
 
 ## System Requirements
-- PHP 5.6 or later
+- PHP 5.6.x only
 - MySQL version is not low than 5.5
 - .htaccess support
 
@@ -60,7 +60,7 @@ JohnCMS Content Management System is for the construction of the sites that will
 - и многое другое...
 
 ## Системные требования
-- Версия PHP не ниже 5.6
+- Только PHP 5.6.x
 - MySQL версии не ниже 5.5
 - Поддержка .htaccess
 
