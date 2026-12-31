@@ -64,7 +64,7 @@ switch ($mod) {
             echo $lng['term'] . ' | <a href="index.php?act=ban_panel&amp;count">' . $lng['infringements'] . '</a></div>';
         $sort = isset($_GET['count']) ? 'bancount' : 'bantime';
         $total = $db->query("SELECT COUNT(DISTINCT `user_id`) FROM `cms_ban_users`")->fetchColumn();
-        $stmt = $db->query("SELECT COUNT(`cms_ban_users`.`user_id`) AS `bancount`, MAX(`cms_ban_users`.`ban_time`) AS `bantime`, `cms_ban_users`.`id` AS `ban_id`, `users`.*
+        $stmt = $db->query("SELECT COUNT(`cms_ban_users`.`user_id`) AS `bancount`, MAX(`cms_ban_users`.`ban_time`) AS `bantime`, `users`.*
         FROM `cms_ban_users` LEFT JOIN `users` ON `cms_ban_users`.`user_id` = `users`.`id`
         GROUP BY `user_id`
         ORDER BY `$sort` DESC

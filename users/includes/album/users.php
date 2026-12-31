@@ -44,7 +44,7 @@ $total = $db->query("SELECT COUNT(DISTINCT `user_id`)
     LEFT JOIN `users` ON `cms_album_files`.`user_id` = `users`.`id` $sql
 ")->fetchColumn();
 if ($total) {
-    $stmt = $db->query("SELECT `cms_album_files`.*, COUNT(`cms_album_files`.`id`) AS `count`, `users`.`id` AS `uid`, `users`.`name` AS `nick`
+    $stmt = $db->query("SELECT COUNT(`cms_album_files`.`id`) AS `count`, `users`.`id` AS `uid`, `users`.`name` AS `nick`
         FROM `cms_album_files`
         LEFT JOIN `users` ON `cms_album_files`.`user_id` = `users`.`id` $sql
         GROUP BY `cms_album_files`.`user_id` ORDER BY `users`.`name` ASC LIMIT $start, $kmess

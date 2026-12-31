@@ -21,7 +21,7 @@ if (core::$user_rights >= 7) {
         exit;
     }
     $topic = $stmt->fetch();
-    $stmt = $db->query("SELECT `forum`.*, `users`.`id`
+    $stmt = $db->query("SELECT `forum`.`from`, MIN(`forum`.`user_id`) AS `user_id`
         FROM `forum` LEFT JOIN `users` ON `forum`.`user_id` = `users`.`id`
         WHERE `forum`.`refid`='$id' AND `users`.`rights` < 6 AND `users`.`rights` != 3 GROUP BY `forum`.`from` ORDER BY `forum`.`from`");
     $total = $stmt->rowCount();
