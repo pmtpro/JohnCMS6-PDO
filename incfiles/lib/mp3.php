@@ -57,7 +57,7 @@ class MP3_Id
     var $debug = false;
     var $debugbeg = '<DIV STYLE="margin: 0.5 em; padding: 0.5 em; border-width: thin; border-color: black; border-style: solid">';
     var $debugend = '</DIV>';
-    function MP3_Id($study = false)
+    function __construct($study = false)
     {
         if (defined('ID3_SHOW_DEBUG'))
             $this->debug = true;
