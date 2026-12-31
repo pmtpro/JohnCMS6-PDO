@@ -167,7 +167,6 @@ class scaner {
         '../incfiles/lib/class.upload.php',
         '../incfiles/lib/mp3.php',
         '../incfiles/lib/Parsedown.php',
-        '../incfiles/lib/pear.php',
         '../library/.htaccess',
         '../library/contents.php',
         '../library/inc.php',

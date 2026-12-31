@@ -16,14 +16,8 @@
 
 defined('_IN_JOHNCMS') or die('Error: restricted access');
 
-require_once "pear.php";
-define('PEAR_MP3_ID_FNO', 1);
-define('PEAR_MP3_ID_RE', 2);
-define('PEAR_MP3_ID_TNF', 3);
-define('PEAR_MP3_ID_NOMP3', 4);
 class MP3_Id
 {
-    var $pear;
     var $file = false;
     var $id3v1 = false;
     var $id3v11 = false;
@@ -65,7 +59,6 @@ class MP3_Id
     var $debugend = '</DIV>';
     function MP3_Id($study = false)
     {
-        $this->pear = new PEAR();
         if (defined('ID3_SHOW_DEBUG'))
             $this->debug = true;
         $this->study = ($study || defined('ID3_AUTO_STUDY'));
@@ -172,12 +165,12 @@ class MP3_Id
 
         if (!($f = @fopen($this->file, 'rb')))
         {
-            return $this->pear->raiseError("Unable to open " . $this->file, PEAR_MP3_ID_FNO);
+            return false; // Unable to open $this->file
         }
 
         if (fseek($f, -128, SEEK_END) == -1)
         {
-            return $this->pear->raiseError('Unable to see to end - 128 of ' . $this->file, PEAR_MP3_ID_RE);
+            return false; // Unable to see to end - 128 of $this->file
         }
 
         $r = fread($f, 128);
@@ -192,7 +185,7 @@ class MP3_Id
 
         $id3tag = $this->_decode_v1($r);
 
-        if (!$this->pear->isError($id3tag))
+        if ($id3tag !== false)
         {
             $this->id3v1 = true;
 
@@ -252,7 +245,7 @@ class MP3_Id
             $id3tag['GENRE'] = $this->getgenre($id3tag['GENRENO']);
         } else
         {
-            $id3tag = $this->pear->raiseError('TAG not found', PEAR_MP3_ID_TNF);
+            $id3tag = false; // TAG not found
         }
         if ($this->debug)
             print ($this->debugend);
@@ -268,12 +261,12 @@ class MP3_Id
 
         if (!($f = @fopen($file, 'r+b')))
         {
-            return $this->pear->raiseError("Unable to open " . $file, PEAR_MP3_ID_FNO);
+            return false; // Unable to open $file
         }
 
         if (fseek($f, -128, SEEK_END) == -1)
         {
-            return $this->pear->raiseError("Unable to see to end - 128 of " . $file, PEAR_MP3_ID_RE);
+            return false; // Unable to see to end - 128 of $file
         }
 
         $this->genreno = $this->getgenreno($this->genre, $this->genreno);
@@ -283,18 +276,18 @@ class MP3_Id
 
         $r = fread($f, 128);
 
-        if (!$this->pear->isError($this->_decode_v1($r)))
+        if ($this->_decode_v1($r) !== false)
         {
             if (fseek($f, -128, SEEK_END) == -1)
             {
-                return $this->pear->raiseError("Unable to see to end - 128 of " . $file, PEAR_MP3_ID_RE);
+                return false; // Unable to see to end - 128 of $file
             }
             fwrite($f, $newtag);
         } else
         {
             if (fseek($f, 0, SEEK_END) == -1)
             {
-                return $this->pear->raiseError("Unable to see to end of " . $file, PEAR_MP3_ID_RE);
+                return false; // Unable to see to end of $file
             }
             fwrite($f, $newtag);
         }
@@ -340,19 +333,19 @@ class MP3_Id
 
         if (!($f = fopen($file, 'r+b')))
         {
-            return $this->pear->raiseError("Unable to open " . $file, PEAR_MP3_ID_FNO);
+            return false; // Unable to open $file
         }
 
         if (fseek($f, -128, SEEK_END) == -1)
         {
-            return $this->pear->raiseError('Unable to see to end - 128 of ' . $file, PEAR_MP3_ID_RE);
+            return false; // Unable to see to end - 128 of $file
         }
 
 
         $r = fread($f, 128);
 
         $success = false;
-        if (!$this->pear->isError($this->_decode_v1($r)))
+        if ($this->_decode_v1($r) !== false)
         {
             $size = filesize($this->file) - 128;
             if ($this->debug)
@@ -383,7 +376,7 @@ class MP3_Id
         {
             if ($this->debug)
                 print ($this->debugend);
-            return $this->pear->raiseError("Unable to open " . $file, PEAR_MP3_ID_FNO);
+            return false; // Unable to open $file
         }
 
         $this->filesize = filesize($file);
@@ -398,7 +391,7 @@ class MP3_Id
                 {
                     if ($this->debug)
                         print ($this->debugend);
-                    return $this->pear->raiseError("No mpeg frame found", PEAR_MP3_ID_NOMP3);
+                    return false; // No mpeg frame found
                 }
             }
             fseek($f, ftell($f) - 1);
@@ -407,7 +400,7 @@ class MP3_Id
 
             $r = fread($f, 4);
             if (strlen($r) < 4)
-                return $this->pear->raiseError("Incomplete mpeg frame", PEAR_MP3_ID_NOMP3);
+                return false; // Incomplete mpeg frame
             $bits = sprintf("%'08b%'08b%'08b%'08b", ord($r{0}), ord($r{1}), ord($r{2}), ord($r{3}));
         } while (substr($bits, 8, 3) != '111' || substr($bits, 11, 2) == '01'
             || substr($bits, 13, 2) == '00' || substr($bits, 16, 4) == '1111'
@@ -461,7 +454,7 @@ class MP3_Id
 
                 $r = fread($f, 4);
                 if (strlen($r) < 4)
-                    return $this->pear->raiseError("Incomplete Xing header", PEAR_MP3_ID_NOMP3);
+                    return false; // Incomplete Xing header
                 $vbrbits = sprintf("%'08b", ord($r{3}));
 
                 if ($this->debug)
@@ -471,7 +464,7 @@ class MP3_Id
                 {
                     $r = fread($f, 4);
                     if (strlen($r) < 4)
-                        return $this->pear->raiseError("Incomplete frame count", PEAR_MP3_ID_NOMP3);
+                        return false; // Incomplete frame count
                     $this->frames = unpack('N', $r);
                     $this->frames = $this->frames[1];
                 }
@@ -480,7 +473,7 @@ class MP3_Id
                 {
                     $r = fread($f, 4);
                     if (strlen($r) < 4)
-                        return $this->pear->raiseError("Incomplete music size", PEAR_MP3_ID_NOMP3);
+                        return false; // Incomplete music size
                     $this->musicsize = unpack('N', $r);
                     $this->musicsize = $this->musicsize[1];
                 }
@@ -494,7 +487,7 @@ class MP3_Id
                 {
                     $r = fread($f, 4);
                     if (strlen($r) < 4)
-                        return $this->pear->raiseError("Incomplete quality field", PEAR_MP3_ID_NOMP3);
+                        return false; // Incomplete quality field
                     $this->quality = unpack('N', $r);
                     $this->quality = $this->quality[1];
                 }
@@ -523,7 +516,7 @@ class MP3_Id
                     print ('Encoding Header: ' . $r . "\n");
 
                 if ($this->filesize - ftell($f) < 14)
-                    return $this->pear->raiseError("Incomplete VBRI header", PEAR_MP3_ID_NOMP3);
+                    return false; // Incomplete VBRI header
                 $this->encoding_type = 'VBR';
 
                 fseek($f, ftell($f) + 2);
@@ -635,7 +628,7 @@ class MP3_Id
             if (!$this->frames)
             {
                 $this->bitrate = 0;
-                return $this->pear->raiseError("Missing frame count", PEAR_MP3_ID_NOMP3);
+                return false; // Missing frame count
             }
             $this->samples = $this->samples_per_frame * $this->frames;
             $s = $this->samples / $this->frequency;
