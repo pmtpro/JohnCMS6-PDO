@@ -11,7 +11,7 @@
 defined('_IN_JOHNCMS') or die('Error: restricted access');
 $lng_gal = core::load_lng('gallery');
 
-if (($adm || ($db->query("SELECT `user_add` FROM `library_cats` WHERE `id`=" . $id)->fetchColumn() > 0) && isset($id) && $user_id)) {
+if ($id && ($adm || ($user_id && $db->query("SELECT `user_add` FROM `library_cats` WHERE `id`=" . $id)->fetchColumn() > 0))) {
     // Проверка на флуд
     $flood = functions::antiflood();
     if ($flood) {

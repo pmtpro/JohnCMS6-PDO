@@ -17,7 +17,7 @@ if (!$user_id) {
 }
 
 // Проверяем наличие комментируемого объекта
-$stmt = $db->query("SELECT * FROM `library_texts` WHERE `id`=" . $id . " LIMIT 1");
+$stmt = $db->query("SELECT * FROM `library_texts` WHERE `id`=" . (int) $id . " LIMIT 1");
 
 if ($stmt->rowCount()) {
     $res_obj = $stmt->fetch();

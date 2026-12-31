@@ -13,12 +13,15 @@ defined('_IN_JOHNCMS') or die('Error: restricted access');
 
 require_once ("../incfiles/head.php");
 if ($rights == 4 || $rights >= 6) {
+    if (isset($_POST['cat'])) {
+        $cat = abs(intval($_POST['cat']));
+    }
     if (!$cat) {
         $loaddir = $loadroot;
     } else {
         $error = false;
         $stmt = $db->query('SELECT * FROM `download` WHERE `type` = "cat" AND `id` = "' . $cat. '" LIMIT 1');
-        if ($stmt->rowCount) {
+        if ($stmt->rowCount()) {
             $res = $stmt->fetch();
             if (!is_dir($res['adres'] . '/' . $res['name'])) {
                 $error = true;
@@ -29,15 +32,11 @@ if ($rights == 4 || $rights >= 6) {
             $error = true;
         }
     }
-    if (!$error) {
-        $opis = functions::checkin($_POST['opis']);
+    if (!$error && isset($_FILES['fail'])) {
+        $opis = isset($_POST['opis']) ? functions::checkin($_POST['opis']) : '';
         $fname = $_FILES['fail']['name'];
         $fsize = $_FILES['fail']['size'];
-        $scrname = $_FILES['screens']['name'];
-        $scrsize = $_FILES['screens']['size'];
-        $scsize = @GetImageSize($_FILES['screens']['tmp_name']);
-        $scwidth = $scsize[0];
-        $scheight = $scsize[1];
+        $scrname = isset($_FILES['screens']['name']) ? $_FILES['screens']['name'] : '';
         $ftip = functions::format($fname);
         $ffot = strtolower($scrname);
         $formfot = functions::format($ffot);
@@ -55,7 +54,8 @@ if ($rights == 4 || $rights >= 6) {
                     exit;
                 }
             }
-            if ($scwidth > 320 || $scheight > 320) {
+            $scsize = $scrname != '' ? @GetImageSize($_FILES['screens']['tmp_name']) : false;
+            if ($scsize && ($scsize[0] > 320 || $scsize[1] > 320)) {
                 echo "Размер картинки не должен превышать разрешения 320*320 px<br/><a href='?act=select&amp;cat=" . $cat . "'>Повторить</a><br/>";
                 require_once ('../incfiles/end.php');
                 exit;
@@ -89,8 +89,8 @@ if ($rights == 4 || $rights >= 6) {
                 require_once ('../incfiles/end.php');
                 exit;
             }
-            $ch1 = "$newname.$ftip.$formfot";
-            if ((move_uploaded_file($_FILES["screens"]["tmp_name"], "$screenroot/$newname.$ftip.$formfot")) == true) {
+            if ($scrname != '' && (move_uploaded_file($_FILES["screens"]["tmp_name"], "$screenroot/$newname.$ftip.$formfot")) == true) {
+                $ch1 = "$newname.$ftip.$formfot";
                 @ chmod("$ch1", 0777);
                 @ chmod("$screenroot/$ch1", 0777);
                 echo "Скриншот загружен!<br/>";
