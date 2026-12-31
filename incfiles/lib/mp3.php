@@ -406,8 +406,12 @@ class MP3_Id
             $frameoffset = ftell($f);
 
             $r = fread($f, 4);
+            if (strlen($r) < 4)
+                return $this->pear->raiseError("Incomplete mpeg frame", PEAR_MP3_ID_NOMP3);
             $bits = sprintf("%'08b%'08b%'08b%'08b", ord($r{0}), ord($r{1}), ord($r{2}), ord($r{3}));
-        } while (!$bits[8] and !$bits[9] and !$bits[10]);
+        } while (substr($bits, 8, 3) != '111' || substr($bits, 11, 2) == '01'
+            || substr($bits, 13, 2) == '00' || substr($bits, 16, 4) == '1111'
+            || substr($bits, 20, 2) == '11');
         if ($this->debug)
             print ('Bits: ' . $bits . "\n");
 
@@ -456,6 +460,8 @@ class MP3_Id
                     print ('Encoding Header: ' . $r . "\n");
 
                 $r = fread($f, 4);
+                if (strlen($r) < 4)
+                    return $this->pear->raiseError("Incomplete Xing header", PEAR_MP3_ID_NOMP3);
                 $vbrbits = sprintf("%'08b", ord($r{3}));
 
                 if ($this->debug)
@@ -464,6 +470,8 @@ class MP3_Id
                 if ($vbrbits[7] == 1)
                 {
                     $r = fread($f, 4);
+                    if (strlen($r) < 4)
+                        return $this->pear->raiseError("Incomplete frame count", PEAR_MP3_ID_NOMP3);
                     $this->frames = unpack('N', $r);
                     $this->frames = $this->frames[1];
                 }
@@ -471,6 +479,8 @@ class MP3_Id
                 if ($vbrbits[6] == 1)
                 {
                     $r = fread($f, 4);
+                    if (strlen($r) < 4)
+                        return $this->pear->raiseError("Incomplete music size", PEAR_MP3_ID_NOMP3);
                     $this->musicsize = unpack('N', $r);
                     $this->musicsize = $this->musicsize[1];
                 }
@@ -483,6 +493,8 @@ class MP3_Id
                 if ($vbrbits[4] == 1)
                 {
                     $r = fread($f, 4);
+                    if (strlen($r) < 4)
+                        return $this->pear->raiseError("Incomplete quality field", PEAR_MP3_ID_NOMP3);
                     $this->quality = unpack('N', $r);
                     $this->quality = $this->quality[1];
                 }
@@ -510,6 +522,8 @@ class MP3_Id
                 if ($this->debug)
                     print ('Encoding Header: ' . $r . "\n");
 
+                if ($this->filesize - ftell($f) < 14)
+                    return $this->pear->raiseError("Incomplete VBRI header", PEAR_MP3_ID_NOMP3);
                 $this->encoding_type = 'VBR';
 
                 fseek($f, ftell($f) + 2);
@@ -618,6 +632,11 @@ class MP3_Id
             $this->musicsize = ceil($this->lengths * $this->bitrate * 1000 / 8);
         } else
         {
+            if (!$this->frames)
+            {
+                $this->bitrate = 0;
+                return $this->pear->raiseError("Missing frame count", PEAR_MP3_ID_NOMP3);
+            }
             $this->samples = $this->samples_per_frame * $this->frames;
             $s = $this->samples / $this->frequency;
 
