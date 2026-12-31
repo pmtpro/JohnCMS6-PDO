@@ -435,7 +435,7 @@ switch ($act) {
                     mb_strtolower($admin_user),
                     $site_mail,
                     $site_url,
-                    $_SERVER['HTTP_USER_AGENT']
+                    $_SERVER['HTTP_USER_AGENT'] ?? 'Not Recognised'
                 ]);
                 $user_id = $pdo->lastInsertId();
 

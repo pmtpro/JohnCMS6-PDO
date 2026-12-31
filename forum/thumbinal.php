@@ -12,12 +12,16 @@ $radius = 4;
 
 $file = isset($_GET['file']) ? htmlspecialchars(urldecode($_GET['file'])) : NULL;
 if ($file && file_exists('../files/forum/attach/' . $file)) {
-    list($width, $height, $type) = getimagesize('../files/forum/attach/' . $file);
+    $size = @getimagesize('../files/forum/attach/' . $file);
+    if ($size === false) {
+        return;
+    }
+    list($width, $height, $type) = $size;
 	switch ($type) {
 		case 1: $att_ext = 'gif' ;break;
 		case 2: $att_ext = 'jpeg'; break;
 		case 3: $att_ext = 'png'; break;
-		case 4: $att_ext = 'jpg'; break;
+		default: return;
 	}
     if ($att_ext) {
 		$razm = 50;
@@ -35,7 +39,10 @@ if ($file && file_exists('../files/forum/attach/' . $file)) {
 		}
 			
 		$function = 'imageCreateFrom' . $att_ext;
-		$image = $function('../files/forum/attach/' . $file);
+		$image = @$function('../files/forum/attach/' . $file);
+		if ($image === false) {
+			return;
+		}
 		if($att_ext == 'gif') {
 			$tmp = imagecreate($tn_width, $tn_height);
 			$color = imagecolorallocate($tmp, 0, 0, 0); 

@@ -138,12 +138,12 @@ class Tree
     {
         $array = $this->result();
         $dirs = array_key_exists('dirs', $array) ? $array['dirs'] : 0;
-        $texts = array_key_exists('texts', $array) ? $array['texts'] : 0;
+        $texts = $array['texts'] ?? array();
         
-        $trash = $this->clean_trash($array['texts']);
+        $trash = $this->clean_trash($texts);
                 
         $dirs = core::$db->exec("DELETE FROM `library_cats` WHERE `id` IN(" . implode(', ', $dirs) . ")");
-        $texts = core::$db->exec("DELETE FROM `library_texts` WHERE `id` IN(" . implode(', ', $texts) . ")");
+        $texts = $texts ? core::$db->exec("DELETE FROM `library_texts` WHERE `id` IN(" . implode(', ', $texts) . ")") : 0;
         
         return array_merge(array('dirs' => $dirs, 'texts' => $texts), $trash);
     }
@@ -473,7 +473,7 @@ class Rating
             core::$db->exec("INSERT INTO `cms_library_rating` (`user_id`, `st_id`, `point`) VALUES (" . $user_id . ", " . $this->lib_id . ", " . $point . ")");
         }
         
-        header('Location: ' . $_SERVER['HTTP_REFERER']); exit;
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? ('index.php?id=' . $this->lib_id))); exit;
     }
     
     public function get_rate() {

@@ -109,4 +109,4 @@ if ($ip) {
     $ipwhois = $lng['error_wrong_data'];
 }
 echo '<div class="menu"><small>' . nl2br($ipwhois) . '</small></div>' .
-    '<div class="phdr"><a href="' . htmlspecialchars($_SERVER['HTTP_REFERER']) . '">' . $lng['back'] . '</a></div>';
+    '<div class="phdr"><a href="' . htmlspecialchars($_SERVER['HTTP_REFERER'] ?? 'index.php') . '">' . $lng['back'] . '</a></div>';

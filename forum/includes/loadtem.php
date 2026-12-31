@@ -21,6 +21,8 @@ if (empty($_GET['n'])) {
     exit;
 }
 $n = trim($_GET['n']);
+$a = array();
+$b = array();
 $o = opendir("../files/forum/topics");
 while ($f = readdir($o)) {
     if ($f != "." && $f != ".." && $f != "index.php" && $f != ".htaccess") {

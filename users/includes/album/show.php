@@ -105,7 +105,7 @@ if ($view) {
     $start = isset($_REQUEST['page']) ? $page - 1 : ($db->query("SELECT COUNT(*) FROM `cms_album_files` WHERE `album_id` = '$al' AND `id` > '$img'")->fetchColumn());
     // Обрабатываем ссылку для возврата
     if (empty($_SESSION['ref']))
-        $_SESSION['ref'] = htmlspecialchars($_SERVER['HTTP_REFERER']);
+        $_SESSION['ref'] = htmlspecialchars($_SERVER['HTTP_REFERER'] ?? ('album.php?act=show&al=' . $al . '&user=' . $user['id']));
 } else {
     unset($_SESSION['ref']);
 }

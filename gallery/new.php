@@ -84,7 +84,7 @@ if ($totalnew != 0) {
             switch ($format) {
                 case "gif":
                     $imagnam = "temp/$namefile.temp.gif";
-                    ImageGif($im1, $imagnam, $quality);
+                    ImageGif($im1, $imagnam);
                     echo "<img src='" . $imagnam . "' alt=''/><br/>";
                     break;
 
@@ -118,10 +118,10 @@ if ($totalnew != 0) {
         }
         ++$i;
     }
-    if ($totalnew > 10) //TODO: Переделать на новый листинг по страницам
+    if ($totalnew > $kmess) //TODO: Переделать на новый листинг по страницам
     {
         echo "<hr/>";
-        echo functions::display_pagination('index.php?act=new&amp;', $start, $total, $kmess);
+        echo functions::display_pagination('index.php?act=new&amp;', $start, $totalnew, $kmess);
         echo
             "<form action='index.php'>" . $lng['to_page'] . ":<br/><input type='hidden' name='act' value='new'/><input type='text' name='page'/><br/><input type='submit' value='Go!'/></form>";
     }
