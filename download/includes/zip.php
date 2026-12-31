@@ -46,35 +46,27 @@ if ($error) {
     require_once ('../incfiles/end.php');
     exit;
 }
-$zip = new PclZip("$adrfile[adres]/$adrfile[name]");
-
-if (($list = $zip->listContent()) == 0) {
-    die("Ошибка: " . $zip->errorInfo(true));
+$zip = new ZipArchive();
+$result = $zip->open($adrfile['adres'] . '/' . $adrfile['name']);
+if ($result !== true) {
+    die("Ошибка: " . $result);
 }
-$sizelist = '';
-$savelist = '';
-for ($i = 0; $i < sizeof($list); $i++) {
-    for (reset($list[$i]); $key = key($list[$i]); next($list[$i])) {
-        $listcontent = "[$i]--$key:" . $list[$i][$key] . "";
-        $zfilesize = strstr($listcontent, '--size');
-        $zfilesize = str_replace('--size:', '', $zfilesize);
-        $zfilesize = str_replace($zfilesize, $zfilesize . '|', $zfilesize);
-        $sizelist .= $zfilesize;
 
-        $zfile = strstr($listcontent, "--filename");
-        $zfile = str_replace('--filename:', '', $zfile);
-        $zfile = str_replace($zfile, $zfile . '|', $zfile);
-        $savelist .= $zfile;
+$count = $zip->numFiles;
+$sizelist2 = 0;
+$list = array();
+for ($i = 0; $i < $count; $i++) {
+    $entry = $zip->statIndex($i);
+    if ($entry === false) {
+        $zip->close();
+        die('Ошибка: не удалось прочитать архив');
     }
+    $list[] = $entry;
+    $sizelist2 += $entry['size'];
 }
-$sizefiles2 = explode('|', $sizelist);
-$sizelist2 = array_sum($sizefiles2);
+$zip->close();
 $obkb = round($sizelist2 / 1024, 2);
 
-$preview = "$savelist";
-$preview = explode("|", $preview);
-
-$count = count($preview) - 1;
 echo '<b>' . htmlspecialchars($adrfile['name']) . "</b><br/>Всего файлов: $count<br/>Вес распакованного архива: $obkb кб<br/>Вы можете скачать отдельные файлы из этого архива<hr/>";
 
 if (empty ($_GET['page'])) {
@@ -90,9 +82,7 @@ if ($count < $start + $kmess) {
     $end = $start + $kmess;
 }
 for ($i = $start; $i < $end; $i++) {
-    $sizefiles = explode("|", $sizelist);
-    $selectfile = explode("|", $savelist);
-    $path = $selectfile[$i];
+    $path = $list[$i]['name'];
     $fname = preg_replace('/.*[\\/]/', '', $path);
     $zdir = preg_replace('/[\\/]?[^\\/]*$/', '', $path);
     $tfl = strtolower(functions::format($fname));
@@ -103,8 +93,8 @@ for ($i = $start; $i < $end; $i++) {
     else {
         echo $zdir . '/<a href="index.php?act=arc&amp;file=' . $file . '&amp;f=' . $i . '&amp;start=' . $start . '">' . $fname . '</a>';
     }
-    if ($sizefiles[$i] != "0") {
-        $sizekb = round($sizefiles[$i] / 1024, 2);
+    if ($list[$i]['size'] != 0) {
+        $sizekb = round($list[$i]['size'] / 1024, 2);
         echo " ($sizekb KB)";
     }
 

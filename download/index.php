@@ -14,7 +14,6 @@ $headmod = 'load';
 require_once('../incfiles/core.php');
 $lng_dl = core::load_lng('downloads');
 require_once('../incfiles/lib/mp3.php');
-require_once('../incfiles/lib/pclzip.lib.php');
 $textl = $lng['downloads'];
 $filesroot = '../download';
 $screenroot = $filesroot . '/screen';
@@ -26,6 +25,8 @@ if (!$set['mod_down'] && $rights < 7) {
     $error = $lng_dl['downloads_closed'];
 } elseif ($set['mod_down'] == 1 && !$user_id) {
     $error = $lng['access_guest_forbidden'];
+} elseif (($act === 'zip' || $act === 'arc') && !extension_loaded('zip')) {
+    $error = 'PHP extension zip is required.';
 }
 if ($error) {
     require_once('../incfiles/head.php');

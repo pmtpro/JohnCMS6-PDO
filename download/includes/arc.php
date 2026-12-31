@@ -22,7 +22,7 @@ if (!$file) {
     require_once ('../incfiles/end.php');
     exit;
 }
-if (!isset($_GET['f']) || $_GET['f'] === '') {
+if (!isset($_GET['f']) || !is_string($_GET['f']) || !preg_match('/^[0-9]+$/D', $_GET['f'])) {
     require_once ('../incfiles/head.php');
     echo "Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>";
     require_once ('../incfiles/end.php');
@@ -44,42 +44,30 @@ if ($error) {
     require_once ('../incfiles/end.php');
     exit;
 }
-$zip = new PclZip($adrfile['adres'] . '/' . $adrfile['name']);
+$zip = new ZipArchive();
+$f = (int) $_GET['f'];
+$result = $zip->open($adrfile['adres'] . '/' . $adrfile['name']);
+if ($result !== true) {
+    die("Ошибка: " . $result);
+}
 
-if (($list = $zip->listContent()) == 0) {
-    die("Ошибка: " . $zip->errorInfo(true));
+$entry = $f < $zip->numFiles ? $zip->statIndex($f) : false;
+if ($entry === false) {
+    $zip->close();
+    die("Не выбран файл из архива<br/><a href='?act=zip&amp;file=" . $file . "'>В архив</a><br/>");
 }
-$sizelist = '';
-$savelist = '';
-for ($i = 0; $i < sizeof($list); $i++) {
-    for (reset($list[$i]); $key = key($list[$i]); next($list[$i])) {
-        $listcontent = "[$i]--$key:" . $list[$i][$key] . "";
-        $zfilesize = strstr($listcontent, "--size");
-        $zfilesize = str_replace('--size:', '', $zfilesize);
-        $zfilesize = str_replace($zfilesize, $zfilesize . '|', $zfilesize);
-        $sizelist .= "$zfilesize";
-        $zfile = strstr($listcontent, "--filename");
-        $zfile = str_replace('--filename:', '', $zfile);
-        $zfile = str_replace($zfile, $zfile . '|', $zfile);
-        $savelist .= "$zfile";
-    }
-}
-$sizefiles2 = explode("|", $sizelist);
-$sizelist2 = array_sum($sizefiles2);
-$obkb = round($sizelist2 / 1024, 2);
-$preview = "$savelist";
-$preview = explode("|", $preview);
-$sizefiles = explode("|", $sizelist);
-$selectfile = explode("|", $savelist);
-$f = $_GET['f'];
-$path = $selectfile[$f];
+
+$path = $entry['name'];
 $fname = preg_replace('/.*[\\/]/', '', $path);
 $zdir = preg_replace('/[\\/]?[^\\/]*$/', '', $path);
 $tfl = strtolower(functions::format($fname));
 $df = array("asp", "aspx", "shtml", "htd", "php", "php3", "php4", "php5", "phtml", "htt", "cfm", "tpl", "dtd", "hta", "pl", "js", "jsp");
-if (!in_array($tfl, $df)) {
-    $content = $zip->extract(PCLZIP_OPT_BY_NAME, $path, PCLZIP_OPT_EXTRACT_AS_STRING);
-    $content = $content[0]['content'];
+if ($fname !== '' && !in_array($tfl, $df)) {
+    $content = $zip->getFromIndex($f);
+    $zip->close();
+    if ($content === false) {
+        die('Ошибка: не удалось извлечь файл из архива');
+    }
     $FileName = "$filesroot/arctemp/$fname";
     $fid = @ fopen($FileName, "wb");
     if ($fid) {
@@ -92,4 +80,6 @@ if (!in_array($tfl, $df)) {
     if (is_file("$filesroot/arctemp/$fname")) {
         header("location: $filesroot/arctemp/$fname"); exit;
     }
+} else {
+    $zip->close();
 }
