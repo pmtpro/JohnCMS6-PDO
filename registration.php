@@ -125,6 +125,7 @@ if (isset($_POST['submit'])) {
         }
 
         if ($set_mail['message_include']) {
+            $lng_mail = core::load_lng('mail');
             $array = array('{LOGIN}', '{TIME}');
             $array_replace = array($reg_nick, '{TIME=' . time() . '}');
 

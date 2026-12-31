@@ -102,10 +102,10 @@ class core
     */
     public static function load_lng($module = '_core', $lng = null)
     {
-        $lng_set = $lng !== null && in_array($lng, self::$lng_list) ? $lng : self::$lng_iso;
+        $lng_set = $lng !== null && array_key_exists($lng, self::$lng_list) ? $lng : self::$lng_iso;
 
         if (!is_dir(ROOTPATH . 'incfiles/languages/' . $lng_set)) {
-            self::$lng_iso = 'en';
+            $lng_set = self::$lng_iso = 'en';
         }
 
         $lng_file = ROOTPATH . 'incfiles/languages/' . $lng_set . '/' . $module . '.lng';

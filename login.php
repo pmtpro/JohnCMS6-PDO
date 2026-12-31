@@ -24,7 +24,7 @@ if(core::$user_id){
     $display_form = 1;
     $user_login = isset($_POST['n']) ? trim($_POST['n']) : NULL;
     $user_pass = isset($_POST['p']) ? trim($_POST['p']) : NULL;
-    $user_mem = isset($_POST['mem']) ? 1 : 0;
+    $user_mem = !empty($_POST['mem']) ? 1 : 0;
     $user_code = isset($_POST['code']) ? trim($_POST['code']) : NULL;
     if ($user_pass && !$user_login) {
         $error[] = $lng['error_login_empty'];
@@ -48,7 +48,7 @@ if(core::$user_id){
             $user = $stmt->fetch();
             if ($user['failed_login'] > 2) {
                 if ($user_code) {
-                    if (mb_strlen($user_code) > 3 && $user_code == $_SESSION['code']) {
+                    if (isset($_SESSION['code']) && mb_strlen($user_code) > 3 && $user_code == $_SESSION['code']) {
                         // Если введен правильный проверочный код
                         unset($_SESSION['code']);
                         $captcha = TRUE;
@@ -79,7 +79,7 @@ if(core::$user_id){
                         echo '<div class="rmenu"><p>' . $lng['registration_not_approved'] . '</p></div>';
                     } else {
                         // Если все проверки прошли удачно, подготавливаем вход на сайт
-                        if (isset($_POST['mem'])) {
+                        if ($user_mem) {
                             // Установка данных COOKIE
                             $cuid = base64_encode($user['id']);
                             $cups = md5($user_pass);
