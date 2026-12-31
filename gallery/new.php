@@ -103,7 +103,7 @@ if ($totalnew != 0) {
 
                 case "png":
                     $imagnam = "temp/$namefile.temp.png";
-                    imagePng($im1, $imagnam, $quality);
+                    imagePng($im1, $imagnam, 0);
                     echo "<img src='" . $imagnam . "' alt=''/><br/>";
 
                     break;
@@ -129,4 +129,4 @@ if ($totalnew != 0) {
 } else {
     echo '<p>' . $lng['list_empty'] . '</p>';
 }
-echo "<br/><a href='index.php?'>" . $lng['to_gallery'] . "</a><br/>";
+echo "<br/><a href='index.php?'>" . $lng_gal['to_gallery'] . "</a><br/>";
