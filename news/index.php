@@ -57,6 +57,9 @@ switch ($do) {
                                     `time` = '" . time() . "',
                                     `user_id` = '$user_id',
                                     `from` = ?,
+                                    `soft` = '',
+                                    `edit` = '',
+                                    `curators` = '',
                                     `text` = ?
                                 ");
                                 $stmt->execute([
@@ -70,8 +73,10 @@ switch ($do) {
                                     `time` = '" . time() . "',
                                     `user_id` = '$user_id',
                                     `from` = ?,
-                                    `ip` = '" . long2ip($ip) . "',
+                                    `ip` = '" . $ip . "',
                                     `soft` = ?,
+                                    `edit` = '',
+                                    `curators` = '',
                                     `text` = ?
                                 ");
                                 $stmt->execute([

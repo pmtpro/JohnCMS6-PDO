@@ -25,9 +25,10 @@ JohnCMS Content Management System is for the construction of the sites that will
 - and many other things...
 
 ## System Requirements
-- PHP 7.1.x only
-- MySQL version is not low than 5.5
-- .htaccess support
+- Apache 2.4.29
+- MySQL 5.7.x or MariaDB 10.1.x
+- PHP 7.2.x only
+- .htaccess support (mod_php, mod_access_compat)
 
 ## Installation
 1. Input this address in browser: http://your.site/install
@@ -60,9 +61,10 @@ JohnCMS Content Management System is for the construction of the sites that will
 - и многое другое...
 
 ## Системные требования
-- Только PHP 7.1.x
-- MySQL версии не ниже 5.5
-- Поддержка .htaccess
+- Apache 2.4.29
+- MySQL 5.7.x или MariaDB 10.1.x
+- Только PHP 7.2.x
+- Поддержка .htaccess (mod_php, mod_access_compat)
 
 ## Установка
 1. Наберите в браузере адрес: http://ваш.сайт/install

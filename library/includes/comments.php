@@ -56,7 +56,7 @@ if ($stmt->rowCount()) {
     $comm = new comments($arg);
 
     if ($comm->added) {
-        $db->exec("UPDATE `library_texts` SET `count_comments`=" . ($res_obj['count_comments'] > 0 ? ++$res_obj['count_comments'] : 1) . " WHERE `id`=" . $id);
+        $db->exec("UPDATE `library_texts` SET `count_comments`=" . $comm->total . " WHERE `id`=" . $id);
     }
 } else {
     echo functions::display_error($lng['error_wrong_data']);

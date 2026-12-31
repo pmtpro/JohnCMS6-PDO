@@ -27,7 +27,7 @@ switch ($mod) {
         $select = "";
         $join = "INNER JOIN `cms_album_comments` ON `cms_album_files`.`id` = `cms_album_comments`.`sub_id`";
         $where = "`cms_album_files`.`user_id` = '" . core::$user_id . "' AND `cms_album_files`.`unread_comments` = 1 GROUP BY `cms_album_files`.`id`";
-        $order = "`cms_album_comments`.`time` DESC";
+        $order = "MIN(`cms_album_comments`.`time`) DESC";
         $link = '&amp;mod=my_new_comm';
         break;
 
@@ -42,7 +42,7 @@ switch ($mod) {
         $select = "";
         $join = "INNER JOIN `cms_album_comments` ON `cms_album_files`.`id` = `cms_album_comments`.`sub_id`";
         $where = "`cms_album_comments`.`time` > " . (time() - 86400) . " GROUP BY `cms_album_files`.`id`";
-        $order = "`cms_album_comments`.`time` DESC";
+        $order = "MIN(`cms_album_comments`.`time`) DESC";
         $link = '&amp;mod=last_comm';
         break;
 

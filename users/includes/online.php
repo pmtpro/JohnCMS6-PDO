@@ -57,7 +57,7 @@ switch ($mod) {
             if ($total && core::$user_rights) {
                 if ($total > $kmess) echo '<div class="topmenu">' . functions::display_pagination('index.php?act=online&amp;mod=ip&amp;', $start, $total, $kmess) . '</div>';
                 for ($i = $start; $i < $end; $i++) {
-                    $out = each($ip_list[$i]);
+                    $out = array(key($ip_list[$i]), current($ip_list[$i]));
                     $ip = long2ip($out[0]);
                     if ($out[0] == core::$ip) echo '<div class="gmenu">';
                     else echo $i % 2 ? '<div class="list2">' : '<div class="list1">';
