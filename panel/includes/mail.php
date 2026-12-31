@@ -33,7 +33,7 @@ if (isset($_POST['submit'])) {
 	$stmt = $db->query("SELECT * FROM `cms_settings`");
     $set = array();
     while ($res = $stmt->fetch()) {
-        $set[$res[0]] = $res[1];
+        $set[$res['key']] = $res['val'];
     }
     echo '<div class="rmenu">' . $lng['settings_saved'] . '</div>';
 }

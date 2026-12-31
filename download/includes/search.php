@@ -30,16 +30,16 @@ if ($srh && !$error) {
         '_' => '\\_',
         '%' => '\\%'
     ));
-    $search_db = $db->quote('%' . $search_db . '%');
+    $search_db = '%' . $search_db . '%';
 
-    $stmt = $db->prepare('SELECT COUNT(*) FROM `download` WHERE `type`="file" AND `name` LIKE ? OR `text` LIKE ?');
+    $stmt = $db->prepare('SELECT COUNT(*) FROM `download` WHERE `type`="file" AND (`name` LIKE ? OR `text` LIKE ?)');
     $stmt->execute([
         $search_db,
         $search_db
     ]);
     $total = $stmt->fetchColumn();
     if ($total) {
-        $stmt = $db->prepare('SELECT * FROM `download` WHERE `type`="file" AND `name` LIKE ? OR `text` LIKE ? LIMIT ' . $start . ', ' . $kmess);
+        $stmt = $db->prepare('SELECT * FROM `download` WHERE `type`="file" AND (`name` LIKE ? OR `text` LIKE ?) LIMIT ' . $start . ', ' . $kmess);
         $stmt->execute([
             $search_db,
             $search_db
@@ -50,10 +50,10 @@ if ($srh && !$error) {
         while ($array = $stmt->fetch()) {
             echo '<div class="list' . (++$i % 2 + 1) . '">';
             if (stristr($array['name'], $srh)) {
-                $res[] = $lng_dl['found_by_name'] . ":<br/><a href='?act=view&amp;file=" . $array ['id'] . "'>$array[name]</a><br/>";
+                echo $lng_dl['found_by_name'] . ":<br/><a href='?act=view&amp;file=" . $array['id'] . "'>" . _e($array['name']) . "</a><br/>";
             }
             if (stristr($array['text'], $srh)) {
-                $res[] = $lng_dl['found_by_description'] . ":<br/><a href='?act=view&amp;file=" . $array ['id'] . "'>$array[name]</a><br/>$array[text]<br/>";
+                echo $lng_dl['found_by_description'] . ":<br/><a href='?act=view&amp;file=" . $array['id'] . "'>" . _e($array['name']) . "</a><br/>" . _e($array['text']) . "<br/>";
             }
             echo '</div>';
         }

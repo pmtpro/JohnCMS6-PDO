@@ -323,6 +323,7 @@ if (in_array($act, $array) && file_exists($act . '.php')) {
         echo '<div class="phdr"><b>' . $lng['gallery'] . '</b></div>';
         $stmt = $db->query("SELECT * FROM `gallery` WHERE `type` = 'rz'");
         $total = $stmt->rowCount();
+        $i = 0;
         while ($res = $stmt->fetch()) {
             echo $i % 2 ? '<div class="list2">' : '<div class="list1">';
             $countal = $db->query("SELECT COUNT(*) FROM `gallery` WHERE type='al' AND  refid='" . $res['id'] . "'")->fetchColumn();

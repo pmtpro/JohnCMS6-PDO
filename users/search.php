@@ -52,7 +52,7 @@ if ($search && !$error) {
         '_' => '\\_',
         '%' => '\\%'
     ));
-    $search_db = $db->quote('%' . $search_db . '%');
+    $search_db = '%' . $search_db . '%';
     $stmt = $db->prepare("SELECT COUNT(*) FROM `users` WHERE `name_lat` LIKE ?");
     $stmt->execute([
         $search_db

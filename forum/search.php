@@ -82,7 +82,7 @@ switch ($act) {
             */
             $array = explode(' ', $search);
             $count = count($array);
-            $query = $db->quote($search);
+            $query = $search;
             $stmt = $db->prepare("
                 SELECT COUNT(*) FROM `forum`
                 WHERE MATCH (`text`) AGAINST (? IN BOOLEAN MODE)

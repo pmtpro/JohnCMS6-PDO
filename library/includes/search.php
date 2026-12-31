@@ -53,7 +53,7 @@ if ($search && !$error) {
     */
     $array = explode(' ', $search);
     $count = count($array);
-    $query = $db->quote($search);
+    $query = $search;
     $stmt = $db->prepare("
         SELECT COUNT(*) FROM `library_texts`
         WHERE MATCH (`" . ($search_t ? 'name' : 'text') . "`) AGAINST (? IN BOOLEAN MODE)");
@@ -101,7 +101,7 @@ if ($search && !$error) {
                 }
             }
             echo '<strong><a href="index.php?id=' . $res['id'] . '">' . $name . '</a></strong><br />' . $text
-                . ' <div class="sub"><span class="gray">' . $lng_lib['added'] . ':</span> ' . functions::checkout($res['author'])
+                . ' <div class="sub"><span class="gray">' . $lng_lib['added'] . ':</span> ' . functions::checkout($res['uploader'])
                 . ' <span class="gray">(' . functions::display_date($res['time']) . ')</span><br />'
                 . '<span class="gray">' . $lng_lib['reads'] . ':</span> ' . $res['count_views']
                 . '</div></div>';

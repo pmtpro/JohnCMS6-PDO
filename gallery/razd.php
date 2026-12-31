@@ -23,7 +23,7 @@ if ($rights >= 6) {
                 `text`  = ?,
                 `name`  = ''
             ");
-            $db->execute([
+            $stmt->execute([
                 $text
             ]);
             header("location: index.php"); exit;

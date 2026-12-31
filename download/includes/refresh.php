@@ -24,7 +24,7 @@ if ($rights == 4 || $rights >= 6) {
             if (!in_array($file1, $drt)) {
                 if (is_dir("$loadroot/$file1")) {
                     $db->exec("INSERT INTO `download` SET
-                        `refid` = '',
+                        `refid` = 0,
                         `adres` = '" . $loadroot . "',
                         `time` = '" . $time . "',
                         `name` = '" . $file1 . "',
@@ -60,6 +60,7 @@ if ($rights == 4 || $rights >= 6) {
             while (($file = readdir($diropen))) {
                 if ($file != "." && $file != ".." && $file != "index.php") {
                     $pap = "$obn1[adres]/$obn1[name]";
+                    $fod = array();
                     $stmt_2->execute([
                         $file,
                         $pap
@@ -76,7 +77,7 @@ if ($rights == 4 || $rights >= 6) {
                             $type = 'file';
                             $text = '';
                         }
-                        $stmt_2->execute([
+                        $stmt_3->execute([
                             $obn1['id'],
                             $pap,
                             $file,
@@ -84,7 +85,6 @@ if ($rights == 4 || $rights >= 6) {
                             $text
                         ]);
                     }
-                    $fod = array (); ########## 7.02.08
                 }
             }
         }
@@ -96,7 +96,7 @@ if ($rights == 4 || $rights >= 6) {
     $idd = 0;
     while ($deld1 = $stmt->fetch()) {
         if (!is_dir("$deld1[adres]/$deld1[name]")) {
-            $db->exec("delete from `download` where id='" . $deld1[id] . "' LIMIT 1;");
+            $db->exec("delete from `download` where id='" . $deld1['id'] . "' LIMIT 1;");
             $idd = $idd + 1;
         }
     }
@@ -104,7 +104,7 @@ if ($rights == 4 || $rights >= 6) {
     $idf = 0;
     while ($delf1 = $stmt->fetch()) {
         if (!is_file("$delf1[adres]/$delf1[name]")) {
-            $db->exec("delete from `download` where id='" . $delf1[id] . "' LIMIT 1;");
+            $db->exec("delete from `download` where id='" . $delf1['id'] . "' LIMIT 1;");
             $idf = $idf + 1;
         }
     }
